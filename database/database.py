@@ -313,3 +313,55 @@ def get_lead_insights(lead_id: str, db_path: Path | None = None) -> dict[str, An
             (lead_id,),
         ).fetchone()
     return dict(row) if row is not None else None
+
+
+UPSERT_AGENT_RECOMMENDATION_SQL = """
+INSERT INTO lead_insights (
+    lead_id,
+    ai_explanation,
+    recommended_action,
+    generated_message,
+    model_version
+) VALUES (
+    :lead_id,
+    :ai_explanation,
+    :recommended_action,
+    :generated_message,
+    :model_version
+)
+ON CONFLICT(lead_id) DO UPDATE SET
+    ai_explanation = excluded.ai_explanation,
+    recommended_action = excluded.recommended_action,
+    generated_message = excluded.generated_message,
+    model_version = excluded.model_version
+"""
+
+
+def save_agent_recommendation(
+    lead_id: str,
+    *,
+    explanation_summary: str,
+    recommended_action: str,
+    outreach_message: str,
+    db_path: Path | None = None,
+    model_version: str = "module5-agent",
+) -> dict[str, Any]:
+    """Store agent-prepared copy on lead_insights. Does not change the lead row."""
+    if get_lead_by_id(lead_id, db_path=db_path) is None:
+        raise KeyError(f"No lead with id {lead_id!r}")
+    initialize_database(db_path, reset=False)
+    with connect(db_path) as connection:
+        connection.execute(
+            UPSERT_AGENT_RECOMMENDATION_SQL,
+            {
+                "lead_id": lead_id,
+                "ai_explanation": explanation_summary,
+                "recommended_action": recommended_action,
+                "generated_message": outreach_message,
+                "model_version": model_version,
+            },
+        )
+    stored = get_lead_insights(lead_id, db_path=db_path)
+    if stored is None:
+        raise RuntimeError(f"Failed to store recommendation for {lead_id}")
+    return stored

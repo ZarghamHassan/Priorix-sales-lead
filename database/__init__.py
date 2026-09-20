@@ -12,6 +12,7 @@ from database.database import (
     update_lead,
     save_priority_insights,
     get_lead_insights,
+    save_agent_recommendation,
 )
 
 __all__ = [
@@ -26,4 +27,5 @@ __all__ = [
     "update_lead",
     "save_priority_insights",
     "get_lead_insights",
+    "save_agent_recommendation",
 ]

@@ -2,7 +2,7 @@
 
 MBA group-project prototype. A sales team should spend time on the leads most likely to convert, with a clear next action and a draft message — not a spreadsheet of hunches.
 
-**Current phase: Module 4 — GenAI explanation, action, and outreach.** Scoring stays deterministic. LangGraph and Streamlit are not built yet.
+**Current phase: Module 5 — LangGraph AI Sales Agent.** Modules 1–4 remain the source of truth. Streamlit is not built yet.
 
 ## Objective
 
@@ -27,7 +27,7 @@ A full agent that predicts, explains, and writes to a CRM in one jump is hard to
 | Module 2 (done) | A conversion probability we can inspect |
 | Module 3 (done) | A transparent priority score on top of that probability |
 | Module 4 (done) | Human-readable explanation, action, and outreach text |
-| Module 5 | An agent that *calls* those capabilities instead of hiding logic inside one prompt |
+| Module 5 (done) | An agent that *calls* those capabilities instead of hiding logic inside one prompt |
 | Module 6 | A dashboard a non-technical audience can click through |
 
 If a later LLM is unavailable on demo day, Module 1 still shows a working CRM. Incremental delivery is a risk control, not just a project-management preference.
@@ -372,11 +372,67 @@ print(recommend_action(lead).to_dict())
 print(generate_outreach(lead).to_dict())
 ```
 
+## Module 5 — Agentic AI (LangGraph)
+
+This is the product’s **AI Sales Agent**. It is implemented with LangGraph in `agent/` and calls the Module 1–4 functions through `tools/`.
+
+Cursor was used as a **coding assistant while building the repository**. Cursor is not the sales agent. The classroom demo should show this LangGraph graph calling tools, not a chat window in the IDE.
+
+### Why an agent
+
+Deterministic ML (Module 2) and the weighted priority formula (Module 3) answer “how likely?” and “how important?”. They do not decide *which sequence of work* a salesperson’s limited day requires. The agent reads a task, chooses tools, evaluates results, and only then answers.
+
+Different requests produce different tool paths (not one `run_everything()`):
+
+| Task | Typical tools |
+| --- | --- |
+| Why contact LD-0013? | get_lead → predict_conversion → calculate_priority → explain_lead |
+| What should we do next on LD-0027? | … plus recommend_action |
+| Prepare LD-0013 for outreach | … plus generate_outreach → record (approval) |
+| Today’s top 10 | **rank_top_leads first**, then recommend_action on those 10 only |
+
+### Tools
+
+| Tool | Module |
+| --- | --- |
+| `get_lead`, `search_leads`, `get_customer_history` | 1 |
+| `predict_conversion` | 2 |
+| `calculate_priority`, `rank_top_leads` | 3 |
+| `explain_lead`, `recommend_action`, `generate_outreach` | 4 |
+| `record_agent_recommendation` | insights table, after human approval |
+
+The agent must not invent CRM rows, override probabilities/priority, send email, or write insights without the approval interrupt.
+
+### Human approval
+
+`record_agent_recommendation` calls LangGraph `interrupt()` with the lead, action, explanation, and outreach draft. Resume with `APPROVE`, `EDIT`, or `CANCEL`. Cancel leaves `lead_insights` unchanged. Nothing is emailed.
+
+### Mock mode
+
+```bash
+LLM_MODE=mock python3 -m agent.runner --demo analyze --verbose
+LLM_MODE=mock python3 -m agent.runner --demo prioritize --verbose
+LLM_MODE=mock python3 -m agent.runner --demo outreach --verbose --decision CANCEL
+LLM_MODE=mock python3 -m agent.runner --lead LD-0013 --verbose --decision APPROVE
+```
+
+`--verbose` prints USER TASK → AGENT DECISION → TOOL CALLED → TOOL RESULT → FINAL RESULT.
+
+Live planner: `LLM_MODE=live` plus `OPENAI_API_KEY` (same as Module 4). Never commit a key.
+
+### Example execution trace (LD-0027 analysis)
+
+```json
+[
+  {"step": 1, "tool": "get_lead", "purpose": "Retrieve CRM data", "status": "completed"},
+  {"step": 2, "tool": "predict_conversion", "purpose": "Estimate conversion probability", "status": "completed"},
+  {"step": 3, "tool": "calculate_priority", "purpose": "Calculate business priority", "status": "completed"},
+  {"step": 4, "tool": "explain_lead", "purpose": "Explain ranking in salesperson language", "status": "completed"},
+  {"step": 5, "tool": "recommend_action", "purpose": "Determine next sales action", "status": "completed"}
+]
+```
+
 ## Remaining modules
-
-### Module 5 — LangGraph sales agent (not started)
-
-Orchestrate the functions above. Code will live in `agent/`.
 
 ### Module 6 — Streamlit dashboard (not started)
 
@@ -415,14 +471,14 @@ Same functions as the agent. Code will live in `dashboard/`.
 1. **Data in (Module 1):** generator → validator → SQLite.
 2. **Score:** `predict_conversion` reads a lead; `calculate_priority` reads the lead plus that probability; results go to `lead_insights`.
 3. **Advise:** LLM tools read lead + insights; they return text and a constrained action label.
-4. **Act:** `update_lead` writes CRM fields only.
+4. **Act:** the agent may `record_agent_recommendation` into `lead_insights` only after human approval. It does not send email.
 5. **Show:** dashboard and agent are two clients of the same functions.
 
 ## Repository layout
 
 ```
 app.py
-requirements.txt       # pandas, scikit-learn, joblib
+requirements.txt       # pandas, scikit-learn, joblib, langgraph
 README.md
 data/raw/leads.csv
 data/processed/leads.csv
@@ -433,19 +489,19 @@ src/data_generator.py
 src/data_cleaning.py
 src/priority_engine.py
 src/llm/               # Module 4
+agent/                 # Module 5 LangGraph graph
+tools/                 # thin LangGraph tools over Modules 1–4
 models/train_model.py
 models/predictor.py
 models/preprocessing.py
 models/model_selection.py
 models/artifacts/      # trained pipeline + metadata
-agent/                 # Module 5
-tools/                 # agent wrappers (later)
 dashboard/             # Module 6
 tests/
 ```
 
 ## What this phase does not include
 
-- No LangGraph agent, no Streamlit dashboard
-- No `tools/` wrappers yet — call `src.llm.explain_lead` / `recommend_action` / `generate_outreach` directly
-- Do not treat mock or live LLM copy as evidence of real-world CRM accuracy
+- No Streamlit dashboard yet
+- The agent does not send email or override Module 2/3 numbers
+- Mock/live LLM copy is not evidence of real-world CRM accuracy
