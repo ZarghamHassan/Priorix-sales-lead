@@ -445,13 +445,13 @@ CRM → Prediction → Priority → GenAI → LangGraph Agent → Streamlit Dash
 ```bash
 python3 -m pip install -r requirements.txt
 python3 -m src.bootstrap          # only if CRM sqlite is missing
-LLM_MODE=mock streamlit run app.py --server.port 43147
+LLM_MODE=mock python3 -m streamlit run app.py --server.port 43147
 ```
 
 ### Mock / live LLM
 
 ```bash
-LLM_MODE=mock streamlit run app.py --server.port 43147
+LLM_MODE=mock python3 -m streamlit run app.py --server.port 43147
 ```
 
 The header shows **LLM MODE: MOCK**. No API key is required.
@@ -543,7 +543,7 @@ requirements.txt       # pandas, scikit-learn, joblib, langgraph, streamlit
 README.md
 data/raw/leads.csv
 data/processed/leads.csv
-database/crm.db        # created locally by app.py
+database/crm.db        # created locally by `python3 -m src.bootstrap` or first dashboard load
 database/database.py
 src/config.py
 src/data_generator.py
