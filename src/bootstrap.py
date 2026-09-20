@@ -22,14 +22,19 @@ def initialize_crm(n: int = DEFAULT_LEAD_COUNT, seed: int = DEFAULT_SEED) -> int
 
 
 def ensure_crm() -> int:
-    """Load existing SQLite CRM, or rebuild the seed-42 snapshot if missing."""
+    """Load existing SQLite CRM, or rebuild the seed-42 snapshot if missing.
+
+    Does not reset just because the row count is no longer 500 — CRM
+    Management can add or delete leads. Use ``initialize_crm`` / Reset
+    Demo Data for the original snapshot.
+    """
     try:
         if SQLITE_PATH.exists():
             total = count_leads()
-            if total == DEFAULT_LEAD_COUNT:
+            if total > 0:
                 return total
     except Exception:
-        total = 0
+        pass
     return initialize_crm()
 
 

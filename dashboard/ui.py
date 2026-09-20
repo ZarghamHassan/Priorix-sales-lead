@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from agent.runtime import build_graph, new_thread_id, resume_agent_task, start_agent_task
+from dashboard.crm_page import page_crm
 from dashboard.data import (
     clear_data_cache,
     filter_leads,
@@ -20,8 +21,9 @@ from dashboard.data import (
 from database.database import count_leads, get_lead_by_id
 from src.config import ALLOWED_ACTIONS, DEFAULT_DAILY_CAPACITY
 from src.llm.client import LLMConfigError, LLMError
-from src.llm.service import explain_lead, generate_outreach, recommend_action
 from src.bootstrap import ensure_crm
+from src.data_cleaning import LeadValidationError
+from src.llm.service import explain_lead, generate_outreach, recommend_action
 
 PRESETS = {
     "Analyze LD-0027": "Analyze lead LD-0027 and tell me what the salesperson should do next.",
@@ -34,11 +36,14 @@ NAV = (
     "Lead Prioritization",
     "Lead Analysis",
     "AI Sales Agent",
+    "CRM Management",
     "Demo / Trace",
 )
 
 
 def _friendly_error(exc: Exception) -> str:
+    if isinstance(exc, LeadValidationError):
+        return str(exc)
     if isinstance(exc, LLMConfigError):
         return "Live LLM mode needs OPENAI_API_KEY. Switch to LLM_MODE=mock or add a key in .env."
     if isinstance(exc, FileNotFoundError) or "artifacts" in str(exc).lower():
@@ -575,6 +580,8 @@ def main() -> None:
             page_analysis()
         elif page == "AI Sales Agent":
             page_agent()
+        elif page == "CRM Management":
+            page_crm()
         else:
             page_demo()
     except Exception as exc:

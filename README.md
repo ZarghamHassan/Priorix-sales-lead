@@ -464,15 +464,30 @@ Live mode (`LLM_MODE=live`) needs `OPENAI_API_KEY` in a local `.env` that is not
 2. **Lead Prioritization** — filters and search
 3. **Lead Analysis** — CRM + model + priority, then optional Module 4 buttons
 4. **AI Sales Agent** — free-text task, tool trace, human approval
-5. **Demo / Trace** — Analyze LD-0027, Top 10 Today, Prepare LD-0013
+5. **CRM Management** — add / edit / delete leads, recalculate, reset demo data
+6. **Demo / Trace** — Analyze LD-0027, Top 10 Today, Prepare LD-0013
 
 ### Demo scenarios
 
 - Analyze LD-0027
 - Prepare today's top 10 (rank first, then actions on 10 leads only)
+- Edit a lead → Recalculate AI (Modules 2–3 inference only; the Random Forest is not retrained)
 - Prepare LD-0013 for outreach → APPROVE / EDIT / CANCEL
+- Reset Demo Data (rebuilds the seed-42 500-lead CRM)
 
 CANCEL does not write `lead_insights`. Nothing is emailed.
+
+### CRM Management
+
+The **CRM Management** page writes to the same SQLite file as every other module: `database/crm.db`.
+
+- **Add** — form fields are validated with Module 1 rules. Lead IDs are generated (`LD-0501`, …). Duplicate company names are rejected.
+- **Edit** — `update_lead` persists the change, then stored prediction/priority/GenAI rows for that lead are cleared so stale scores cannot be shown as current.
+- **Delete** — requires an explicit DELETE confirmation. CANCEL makes no change. Insights for that lead are removed with the CRM row.
+- **Recalculate AI** — calls existing `predict_conversion()` and `calculate_priority()`. It does **not** retrain Random Forest.
+- **Reset Demo Data** — runs the original Module 1 generator (seed 42) through `initialize_crm()` and restores exactly 500 leads.
+
+The LangGraph agent has no second CRM: `get_lead` reads the live database after every add/edit/delete.
 
 ### Agentic workflow on the dashboard
 
@@ -518,7 +533,7 @@ Streamlit Command Center
    CRM functions             predict_conversion     calculate_priority
    get_lead_by_id            (Module 2)             (Module 3)
    search_leads
-   update_lead
+   update_lead / delete_lead / next_lead_id
           │
           ▼
    SQLite CRM                explain / recommend / outreach
@@ -557,6 +572,7 @@ models/predictor.py
 models/preprocessing.py
 models/model_selection.py
 models/artifacts/      # trained pipeline + metadata
+src/crm_ops.py
 dashboard/             # Module 6
 tests/
 ```

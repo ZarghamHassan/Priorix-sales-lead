@@ -163,6 +163,7 @@ def search_leads(
     demo_requested: bool | None = None,
     decision_maker_identified: bool | None = None,
     company_name: str | None = None,
+    lead_id: str | None = None,
     min_company_size: int | None = None,
     max_days_since_last_contact: int | None = None,
     db_path: Path | None = None,
@@ -171,6 +172,9 @@ def search_leads(
     clauses: list[str] = []
     params: list[Any] = []
 
+    if lead_id is not None:
+        clauses.append("lead_id = ?")
+        params.append(lead_id)
     if industry is not None:
         clauses.append("industry = ?")
         params.append(industry)
@@ -246,6 +250,52 @@ def update_lead(
     if refreshed is None:
         raise RuntimeError(f"Lead {lead_id} disappeared after update")
     return refreshed
+
+
+def next_lead_id(db_path: Path | None = None) -> str:
+    """Allocate the next LD-NNNN identifier from existing CRM ids."""
+    with connect(db_path) as connection:
+        rows = connection.execute("SELECT lead_id FROM leads").fetchall()
+    max_n = 0
+    for row in rows:
+        text = str(row["lead_id"])
+        if text.startswith("LD-") and text[3:].isdigit():
+            max_n = max(max_n, int(text[3:]))
+    return f"LD-{max_n + 1:04d}"
+
+
+def get_lead_by_company_name(company_name: str, db_path: Path | None = None) -> Lead | None:
+    with connect(db_path) as connection:
+        row = connection.execute(
+            "SELECT * FROM leads WHERE lower(company_name) = lower(?) LIMIT 1",
+            (company_name.strip(),),
+        ).fetchone()
+    return _row_to_lead(row) if row is not None else None
+
+
+def insert_lead(lead: Lead, db_path: Path | None = None) -> Lead:
+    """Insert one validated lead. Lead ids are not accepted from callers who skip next_lead_id."""
+    insert_leads([lead], db_path=db_path)
+    stored = get_lead_by_id(lead.lead_id, db_path=db_path)
+    if stored is None:
+        raise RuntimeError(f"Lead {lead.lead_id} was not stored")
+    return stored
+
+
+def clear_lead_insights(lead_id: str, db_path: Path | None = None) -> None:
+    """Drop stored prediction/priority/GenAI rows for one lead."""
+    with connect(db_path) as connection:
+        connection.execute("DELETE FROM lead_insights WHERE lead_id = ?", (lead_id,))
+
+
+def delete_lead(lead_id: str, db_path: Path | None = None) -> str:
+    """Remove a lead and its insight row. Raises KeyError if missing."""
+    if get_lead_by_id(lead_id, db_path=db_path) is None:
+        raise KeyError(f"No lead with id {lead_id!r}")
+    with connect(db_path) as connection:
+        connection.execute("DELETE FROM lead_insights WHERE lead_id = ?", (lead_id,))
+        connection.execute("DELETE FROM leads WHERE lead_id = ?", (lead_id,))
+    return lead_id
 
 
 UPSERT_INSIGHT_SQL = """
