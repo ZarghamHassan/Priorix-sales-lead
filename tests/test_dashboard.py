@@ -68,6 +68,14 @@ class DashboardDataTests(unittest.TestCase):
         self.assertNotIn("send_email", ui)
         self.assertIn("human review required", ui.lower())
 
+    def test_agent_task_widget_uses_separate_session_key(self) -> None:
+        ui = Path("dashboard/ui.py").read_text(encoding="utf-8")
+        agent_fn = ui.split("def page_agent()")[1].split("def page_demo()")[0]
+        self.assertIn('key="agent_task_input"', agent_fn)
+        self.assertIn("on_click=_set_agent_task_input", agent_fn)
+        self.assertNotIn('st.session_state["agent_task"] =', agent_fn)
+        self.assertIn('st.session_state["agent_task_input"]', agent_fn)
+
 
 class DashboardAgentTests(unittest.TestCase):
     def test_agent_analyze_mock(self) -> None:

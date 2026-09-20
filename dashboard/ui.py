@@ -55,6 +55,7 @@ def _init_state() -> None:
         "nav": "Command Center",
         "selected_lead_id": "LD-0027",
         "agent_task": PRESETS["Analyze LD-0027"],
+        "agent_task_input": PRESETS["Analyze LD-0027"],
         "agent_thread_id": None,
         "agent_report": None,
         "pending_approval": None,
@@ -141,6 +142,11 @@ def _header(metrics: dict[str, Any]) -> None:
         unsafe_allow_html=True,
     )
     st.write("")
+
+
+def _set_agent_task_input(task: str) -> None:
+    """Callback: update the task box before widgets instantiate on the next run."""
+    st.session_state["agent_task_input"] = task
 
 
 def _safe_run(task: str) -> None:
@@ -276,6 +282,7 @@ def page_command_center(metrics: dict[str, Any]) -> None:
     if st.button("PREPARE TODAY'S SALES PRIORITIES", type="primary"):
         st.session_state["nav"] = "AI Sales Agent"
         st.session_state["agent_task"] = PRESETS["Top 10 Today"]
+        st.session_state["agent_task_input"] = PRESETS["Top 10 Today"]
         _safe_run(PRESETS["Top 10 Today"])
         st.rerun()
 
@@ -438,7 +445,9 @@ def page_analysis() -> None:
         st.write(mail["message"])
         st.caption(f"Tone: {mail['tone']}")
     if st.button("Ask the AI Sales Agent about this lead"):
-        st.session_state["agent_task"] = f"Analyze lead {selected} and tell me what the salesperson should do next."
+        task = f"Analyze lead {selected} and tell me what the salesperson should do next."
+        st.session_state["agent_task"] = task
+        st.session_state["agent_task_input"] = task
         st.session_state["nav"] = "AI Sales Agent"
         st.rerun()
 
@@ -446,22 +455,31 @@ def page_analysis() -> None:
 def page_agent() -> None:
     st.header("AI Sales Agent")
     st.caption("LangGraph orchestrates Modules 1–4. This page does not implement a second agent.")
-    st.text_area("Task", key="agent_task", height=90)
+    st.text_area("Task", key="agent_task_input", height=90)
     d1, d2, d3, d4 = st.columns(4)
-    if d1.button("Analyze LD-0027"):
-        st.session_state["agent_task"] = PRESETS["Analyze LD-0027"]
-        _safe_run(PRESETS["Analyze LD-0027"])
+    if d1.button(
+        "Analyze LD-0027",
+        on_click=_set_agent_task_input,
+        args=(PRESETS["Analyze LD-0027"],),
+    ):
+        _safe_run(st.session_state["agent_task_input"])
         st.rerun()
-    if d2.button("Prepare LD-0013"):
-        st.session_state["agent_task"] = PRESETS["Prepare LD-0013"]
-        _safe_run(PRESETS["Prepare LD-0013"])
+    if d2.button(
+        "Prepare LD-0013",
+        on_click=_set_agent_task_input,
+        args=(PRESETS["Prepare LD-0013"],),
+    ):
+        _safe_run(st.session_state["agent_task_input"])
         st.rerun()
-    if d3.button("Top 10 Today"):
-        st.session_state["agent_task"] = PRESETS["Top 10 Today"]
-        _safe_run(PRESETS["Top 10 Today"])
+    if d3.button(
+        "Top 10 Today",
+        on_click=_set_agent_task_input,
+        args=(PRESETS["Top 10 Today"],),
+    ):
+        _safe_run(st.session_state["agent_task_input"])
         st.rerun()
     if d4.button("Run AI Sales Agent", type="primary"):
-        _safe_run(st.session_state["agent_task"])
+        _safe_run(st.session_state["agent_task_input"])
         st.rerun()
     if st.session_state.get("last_error") and st.session_state.get("debug"):
         st.code(st.session_state["last_error"])
