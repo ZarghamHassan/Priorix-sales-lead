@@ -54,7 +54,6 @@ def _init_state() -> None:
     defaults = {
         "nav": "Command Center",
         "selected_lead_id": "LD-0027",
-        "agent_task": PRESETS["Analyze LD-0027"],
         "agent_task_input": PRESETS["Analyze LD-0027"],
         "agent_thread_id": None,
         "agent_report": None,
@@ -156,7 +155,6 @@ def _safe_run(task: str) -> None:
         thread_id = new_thread_id()
         report = start_agent_task(graph, task, thread_id=thread_id, force_mock=mock_flag)
         st.session_state["agent_thread_id"] = thread_id
-        st.session_state["agent_task"] = task
         st.session_state["agent_report"] = report
         st.session_state["pending_approval"] = report.get("pending_approval")
         if report.get("current_lead_id"):
@@ -281,7 +279,6 @@ def page_command_center(metrics: dict[str, Any]) -> None:
     st.dataframe(show, hide_index=True, use_container_width=True)
     if st.button("PREPARE TODAY'S SALES PRIORITIES", type="primary"):
         st.session_state["nav"] = "AI Sales Agent"
-        st.session_state["agent_task"] = PRESETS["Top 10 Today"]
         st.session_state["agent_task_input"] = PRESETS["Top 10 Today"]
         _safe_run(PRESETS["Top 10 Today"])
         st.rerun()
@@ -446,7 +443,6 @@ def page_analysis() -> None:
         st.caption(f"Tone: {mail['tone']}")
     if st.button("Ask the AI Sales Agent about this lead"):
         task = f"Analyze lead {selected} and tell me what the salesperson should do next."
-        st.session_state["agent_task"] = task
         st.session_state["agent_task_input"] = task
         st.session_state["nav"] = "AI Sales Agent"
         st.rerun()

@@ -73,7 +73,8 @@ class DashboardDataTests(unittest.TestCase):
         agent_fn = ui.split("def page_agent()")[1].split("def page_demo()")[0]
         self.assertIn('key="agent_task_input"', agent_fn)
         self.assertIn("on_click=_set_agent_task_input", agent_fn)
-        self.assertNotIn('st.session_state["agent_task"] =', agent_fn)
+        self.assertNotIn('st.session_state["agent_task"] =', ui)
+        self.assertNotIn("st.session_state['agent_task'] =", ui)
         self.assertIn('st.session_state["agent_task_input"]', agent_fn)
 
 
