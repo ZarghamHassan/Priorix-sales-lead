@@ -131,5 +131,67 @@ class DashboardAgentTests(unittest.TestCase):
         self.assertEqual(count_leads(), 500)
 
 
+class AgentPresentationTests(unittest.TestCase):
+    def test_analyze_ld0027_has_classroom_fields(self) -> None:
+        from dashboard.agent_view import build_agent_decision
+
+        graph, _ = build_graph(force_mock=True)
+        report = start_agent_task(
+            graph,
+            "Analyze lead LD-0027 and tell me what the salesperson should do next.",
+            thread_id=new_thread_id(),
+            force_mock=True,
+        )
+        view = build_agent_decision(report)
+        self.assertIsNotNone(view)
+        self.assertEqual(view["company_name"], "Brightwell Cloud Works")
+        self.assertIsInstance(view["conversion_probability"], float)
+        self.assertIsInstance(view["priority_score"], float)
+        self.assertIn(view["priority_category"], {"HIGH", "MEDIUM", "LOW"})
+        self.assertTrue(view["signals"])
+        self.assertTrue(view["recommended_action"])
+        self.assertTrue(view["rationale"])
+        self.assertIn(view["urgency"], {"high", "medium", "low"})
+        self.assertIsNone(view["outreach"])
+        ui = Path("dashboard/ui.py").read_text(encoding="utf-8")
+        self.assertIn("Technical Details", ui)
+        trace_fn = ui.split("def render_trace")[1].split("def _urgency_label")[0]
+        self.assertNotIn("Agent summary", trace_fn)
+
+    def test_outreach_ld0013_includes_draft_and_approval(self) -> None:
+        from dashboard.agent_view import build_agent_decision
+
+        graph, _ = build_graph(force_mock=True)
+        report = start_agent_task(
+            graph,
+            "Prepare lead LD-0013 for salesperson outreach.",
+            thread_id=new_thread_id(),
+            force_mock=True,
+        )
+        view = build_agent_decision(report)
+        self.assertIsNotNone(report["pending_approval"])
+        self.assertTrue(view["outreach"])
+        self.assertTrue(view["outreach"].get("message"))
+        self.assertEqual(view["company_name"], "Ridge Security Industries")
+
+    def test_meridian_if_present(self) -> None:
+        from dashboard.agent_view import build_agent_decision
+        from database.database import get_lead_by_company_name
+
+        found = get_lead_by_company_name("Meridian Apex Systems")
+        if found is None:
+            self.skipTest("Meridian Apex Systems is not in the CRM")
+        graph, _ = build_graph(force_mock=True)
+        report = start_agent_task(
+            graph,
+            f"Analyze lead {found.lead_id} and tell me what the salesperson should do next.",
+            thread_id=new_thread_id(),
+            force_mock=True,
+        )
+        view = build_agent_decision(report)
+        self.assertEqual(view["company_name"], "Meridian Apex Systems")
+        self.assertGreaterEqual(view["priority_score"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

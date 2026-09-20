@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from agent.runtime import build_graph, new_thread_id, resume_agent_task, start_agent_task
-from dashboard.crm_page import page_crm
+from dashboard.agent_view import build_agent_decision
 from dashboard.data import (
     clear_data_cache,
     filter_leads,
@@ -104,6 +104,17 @@ def _inject_css() -> None:
             background: #161b22; border-radius: 0 8px 8px 0;}
         .trace-wait {border-left-color: #d29922;}
         .draft-note {color: #d29922; font-size: 0.85rem;}
+        .decision-wrap {margin: 1rem 0 1.4rem 0;}
+        .decision-company {font-size: 1.45rem; font-weight: 650; margin: 0.15rem 0 0.9rem 0;}
+        .decision-kpis {display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;}
+        .decision-kpi {background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 1rem 1.1rem;}
+        .decision-kpi .label {color: #8b949e; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;}
+        .decision-kpi .value {font-size: 2rem; font-weight: 700; margin-top: 0.2rem;}
+        .cat-HIGH {color: #f85149;}
+        .cat-MEDIUM {color: #d29922;}
+        .cat-LOW {color: #8b949e;}
+        .action-hero {font-size: 1.55rem; font-weight: 700; margin: 0.2rem 0 0.6rem 0; color: #e6edf3;}
+        .section-head {font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8b949e; margin: 1.1rem 0 0.4rem 0;}
         </style>
         """,
         unsafe_allow_html=True,
@@ -227,9 +238,102 @@ def render_trace(report: dict[str, Any] | None) -> None:
             '<div class="trace-step trace-wait"><strong>HUMAN APPROVAL</strong><br/>⏸ Waiting</div>',
             unsafe_allow_html=True,
         )
-    if report.get("execution_summary"):
-        st.subheader("Agent summary")
-        st.write(report["execution_summary"])
+
+
+def _urgency_label(raw: Any) -> str:
+    text = str(raw or "").strip().lower()
+    return {"high": "High", "medium": "Medium", "low": "Low"}.get(text, text.title() if text else "")
+
+
+def render_agent_decision(report: dict[str, Any] | None) -> None:
+    decision = build_agent_decision(report)
+    if not decision:
+        return
+    is_batch = bool(decision.get("ranked_leads"))
+    st.markdown('<div class="section-head">Agent Decision</div>', unsafe_allow_html=True)
+    if decision.get("missing"):
+        st.warning(decision.get("missing_message") or "That lead was not found.")
+    elif is_batch:
+        st.subheader("Today's sales priorities")
+        st.caption("Capacity 10. Ranking is Module 3; recommended actions are from the existing recommender on this shortlist only.")
+    else:
+        company = decision.get("company_name") or decision.get("lead_id") or "Lead"
+        st.markdown(f'<div class="decision-company">{company}</div>', unsafe_allow_html=True)
+        if decision.get("lead_id"):
+            st.caption(str(decision["lead_id"]))
+        prob = decision.get("conversion_probability")
+        score = decision.get("priority_score")
+        category = str(decision.get("priority_category") or "")
+        prob_text = f"{prob * 100:.1f}%" if isinstance(prob, (int, float)) else "—"
+        score_text = f"{score:.2f}" if isinstance(score, (int, float)) else "—"
+        cat_class = f"cat-{category}" if category in {"HIGH", "MEDIUM", "LOW"} else ""
+        st.markdown(
+            f"""
+            <div class="decision-kpis">
+              <div class="decision-kpi">
+                <div class="label">Conversion Probability</div>
+                <div class="value">{prob_text}</div>
+              </div>
+              <div class="decision-kpi">
+                <div class="label">Priority Score</div>
+                <div class="value">{score_text}</div>
+                <div class="{cat_class}">{category or "—"}</div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        st.markdown('<div class="section-head">Key Signals</div>', unsafe_allow_html=True)
+        signals = decision.get("signals") or []
+        if signals:
+            for item in signals:
+                st.write(f"- {item}")
+        else:
+            st.caption("No structured factors were returned for this run.")
+
+        if decision.get("recommended_action"):
+            st.markdown('<div class="section-head">Recommended Action</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="action-hero">{decision["recommended_action"]}</div>', unsafe_allow_html=True)
+        if decision.get("urgency"):
+            st.markdown('<div class="section-head">Urgency</div>', unsafe_allow_html=True)
+            st.write(_urgency_label(decision["urgency"]))
+        if decision.get("rationale"):
+            st.markdown('<div class="section-head">Rationale</div>', unsafe_allow_html=True)
+            st.write(decision["rationale"])
+        mail = decision.get("outreach")
+        if mail:
+            st.markdown('<div class="section-head">Outreach</div>', unsafe_allow_html=True)
+            st.markdown(
+                '<p class="draft-note">AI-generated draft — human review required. Email is not sent.</p>',
+                unsafe_allow_html=True,
+            )
+            if mail.get("subject"):
+                st.write(f"**Subject:** {mail['subject']}")
+            st.write(mail.get("message") or "")
+            if mail.get("tone"):
+                st.caption(f"Tone: {mail['tone']}")
+
+    with st.expander("Technical Details"):
+        st.write(
+            {
+                "model_name": decision.get("model_name"),
+                "predicted_class": decision.get("predicted_class"),
+                "exact_probability": decision.get("conversion_probability"),
+                "deal_value_score": decision.get("deal_value_score"),
+                "engagement_score": decision.get("engagement_score"),
+                "recency_score": decision.get("recency_score"),
+                "priority_score": decision.get("priority_score"),
+                "lead_id": decision.get("lead_id"),
+                "thread_id": decision.get("thread_id"),
+            }
+        )
+        if decision.get("execution_summary"):
+            st.caption("Agent execution summary")
+            st.write(decision["execution_summary"])
+        if decision.get("final_recommendation"):
+            st.caption("Final recommendation payload")
+            st.write(decision["final_recommendation"])
 
 
 def render_approval() -> None:
@@ -486,6 +590,7 @@ def page_agent() -> None:
     if st.session_state.get("last_error") and st.session_state.get("debug"):
         st.code(st.session_state["last_error"])
     render_trace(st.session_state.get("agent_report"))
+    render_agent_decision(st.session_state.get("agent_report"))
     render_approval()
     report = st.session_state.get("agent_report") or {}
     results = report.get("tool_results") or []
@@ -533,6 +638,7 @@ def page_demo() -> None:
         _safe_run(PRESETS["Prepare LD-0013"])
         st.rerun()
     render_trace(st.session_state.get("agent_report"))
+    render_agent_decision(st.session_state.get("agent_report"))
     render_approval()
 
 
