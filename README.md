@@ -68,7 +68,7 @@ AI outputs (`predicted_probability`, `priority_score`, `ai_explanation`, `recomm
 - Company size, revenue, and budget move together (a 10-person firm is not given enterprise revenue).
 - A hidden interest factor shapes website visits, email opens, calls, demo requests, and whether a decision maker is known.
 - Conversion is a noisy logistic of those observed signals — **not** a trained model and **not** a hard rule. Demo requests, identified decision makers, higher engagement, recent contact, and prior conversion raise the *odds*. Some strong leads still lose; some quiet leads still win.
-- The overall converted rate is kept in a realistic minority range rather than “almost everyone converts.”
+- The overall converted share is a realistic minority (with seed 42: 129 of 500, about 26%). That is a label for later modeling, not a performance claim.
 
 Raw output: `data/raw/leads.csv`. After validation (no silent repairs): `data/processed/leads.csv`.
 
