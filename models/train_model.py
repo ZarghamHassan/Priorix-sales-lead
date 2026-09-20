@@ -37,7 +37,7 @@ def load_training_leads() -> list[Lead]:
         if len(csv_leads) == DEFAULT_LEAD_COUNT:
             return csv_leads
     raise RuntimeError(
-        "Could not load 500 CRM leads. Run `python3 app.py` to initialize the database."
+        "Could not load 500 CRM leads. Run `python3 -m src.bootstrap` to initialize the database."
     )
 
 

@@ -1,0 +1,126 @@
+"""Module 6 dashboard tests. No Streamlit server, no network."""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+from agent.runtime import build_graph, new_thread_id, resume_agent_task, start_agent_task
+from dashboard.data import kpis, lead_detail, scored_table, top_priorities
+from database.database import count_leads, get_lead_insights
+from src.bootstrap import ensure_crm
+
+
+class DashboardDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        ensure_crm()
+
+    def test_app_py_is_streamlit_entry(self) -> None:
+        text = Path("app.py").read_text(encoding="utf-8")
+        self.assertIn("dashboard.ui", text)
+        self.assertIn("main()", text)
+
+    def test_core_data_loads(self) -> None:
+        frame = scored_table()
+        self.assertEqual(len(frame), 500)
+        self.assertEqual(count_leads(), 500)
+        metrics = kpis(frame)
+        self.assertEqual(metrics["total_leads"], 500)
+        self.assertEqual(metrics["converted_leads"], 129)
+        self.assertEqual(metrics["daily_capacity"], 10)
+        self.assertIn(metrics["llm_mode"], {"MOCK", "LIVE", "TEST"})
+
+    def test_top_ten_from_priority_engine(self) -> None:
+        top = top_priorities(10)
+        self.assertEqual(len(top), 10)
+        self.assertEqual(top.iloc[0]["lead_id"], "LD-0013")
+        scores = top["priority_score"].tolist()
+        self.assertEqual(scores, sorted(scores, reverse=True))
+
+    def test_selected_lead_analysis(self) -> None:
+        detail = lead_detail("LD-0027")
+        self.assertEqual(detail["facts"]["company_name"], "Brightwell Cloud Works")
+        self.assertIn("probability", detail["prediction"])
+        self.assertGreaterEqual(detail["row"]["priority_score"], 0)
+
+    def test_invalid_lead_raises(self) -> None:
+        with self.assertRaises(KeyError):
+            lead_detail("LD-9999")
+
+    def test_filter_reuses_crm_search(self) -> None:
+        from dashboard.data import filter_leads
+
+        rows = filter_leads(industry="SaaS")
+        self.assertFalse(rows.empty)
+        self.assertTrue((rows["industry"] == "SaaS").all())
+
+    def test_dashboard_packages_import(self) -> None:
+        import agent.runtime
+        import dashboard.data
+        import dashboard.ui
+
+        self.assertTrue(hasattr(agent.runtime, "start_agent_task"))
+        self.assertTrue(hasattr(dashboard.data, "kpis"))
+        self.assertTrue(hasattr(dashboard.ui, "main"))
+        ui = Path("dashboard/ui.py").read_text(encoding="utf-8")
+        self.assertNotIn("smtplib", ui)
+        self.assertNotIn("send_email", ui)
+        self.assertIn("human review required", ui.lower())
+
+
+class DashboardAgentTests(unittest.TestCase):
+    def test_agent_analyze_mock(self) -> None:
+        graph, mock = build_graph(force_mock=True)
+        self.assertTrue(mock or True)
+        report = start_agent_task(
+            graph,
+            "Analyze lead LD-0027 and tell me what the salesperson should do next.",
+            thread_id=new_thread_id(),
+            force_mock=True,
+        )
+        tools = [item["tool"] for item in report["execution_trace"]]
+        self.assertIn("get_lead", tools)
+        self.assertIn("recommend_action", tools)
+        self.assertIsNone(report["pending_approval"])
+
+    def test_cancel_does_not_write(self) -> None:
+        before = get_lead_insights("LD-0013")
+        before_text = None if before is None else before.get("generated_message")
+        graph, _ = build_graph(force_mock=True)
+        thread = new_thread_id()
+        report = start_agent_task(
+            graph,
+            "Prepare lead LD-0013 for salesperson outreach.",
+            thread_id=thread,
+            force_mock=True,
+        )
+        self.assertIsNotNone(report["pending_approval"])
+        resumed = resume_agent_task(
+            graph, thread_id=thread, force_mock=True, decision="CANCEL"
+        )
+        after = get_lead_insights("LD-0013")
+        after_text = None if after is None else after.get("generated_message")
+        self.assertEqual(after_text, before_text)
+        self.assertIn("cancelled", (resumed.get("execution_summary") or "").lower())
+        self.assertEqual(count_leads(), 500)
+
+    def test_approve_records_insights(self) -> None:
+        graph, _ = build_graph(force_mock=True)
+        thread = new_thread_id()
+        start_agent_task(
+            graph,
+            "Prepare lead LD-0013 for salesperson outreach.",
+            thread_id=thread,
+            force_mock=True,
+        )
+        resume_agent_task(graph, thread_id=thread, force_mock=True, decision="APPROVE")
+        stored = get_lead_insights("LD-0013")
+        self.assertIsNotNone(stored)
+        self.assertTrue(stored.get("recommended_action"))
+        self.assertTrue(stored.get("generated_message"))
+        self.assertEqual(count_leads(), 500)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Literal, Mapping
 
 PROJECT_NAME = "AI Sales-Lead Prioritization and Action Recommender"
-PROJECT_PHASE = "5-agent"
+PROJECT_PHASE = "6-dashboard"
 
 # Repository root (this file lives in src/)
 ROOT_DIR = Path(__file__).resolve().parent.parent

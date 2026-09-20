@@ -2,7 +2,7 @@
 
 MBA group-project prototype. A sales team should spend time on the leads most likely to convert, with a clear next action and a draft message — not a spreadsheet of hunches.
 
-**Current phase: Module 5 — LangGraph AI Sales Agent.** Modules 1–4 remain the source of truth. Streamlit is not built yet.
+**Current phase: Module 6 — Streamlit Command Center.** The dashboard is a UI over Modules 1–5.
 
 ## Objective
 
@@ -28,7 +28,7 @@ A full agent that predicts, explains, and writes to a CRM in one jump is hard to
 | Module 3 (done) | A transparent priority score on top of that probability |
 | Module 4 (done) | Human-readable explanation, action, and outreach text |
 | Module 5 (done) | An agent that *calls* those capabilities instead of hiding logic inside one prompt |
-| Module 6 | A dashboard a non-technical audience can click through |
+| Module 6 (done) | A dashboard a non-technical audience can click through |
 
 If a later LLM is unavailable on demo day, Module 1 still shows a working CRM. Incremental delivery is a risk control, not just a project-management preference.
 
@@ -77,7 +77,7 @@ Raw output: `data/raw/leads.csv`. After validation (no silent repairs): `data/pr
 Python 3.10+. Module 1 uses the standard library only. Module 2 needs the packages in `requirements.txt`.
 
 ```bash
-python3 app.py
+python3 -m src.bootstrap
 ```
 
 That command:
@@ -90,7 +90,7 @@ That command:
 6. Inserts all 500 rows
 
 ```bash
-python3 app.py status    # phase + current SQLite row count
+python3 -c "from database.database import count_leads; print(count_leads())"
 ```
 
 ### Example database usage
@@ -432,13 +432,74 @@ Live planner: `LLM_MODE=live` plus `OPENAI_API_KEY` (same as Module 4). Never co
 ]
 ```
 
-## Remaining modules
+## Module 6 — Streamlit dashboard
 
-### Module 6 — Streamlit dashboard (not started)
+The dashboard is an **interface only**. It does not re-implement scoring, prompts, or the agent. Cursor is not the sales agent; the LangGraph graph is.
 
-Same functions as the agent. Code will live in `dashboard/`.
+```
+CRM → Prediction → Priority → GenAI → LangGraph Agent → Streamlit Dashboard
+```
+
+### Install and run
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m src.bootstrap          # only if CRM sqlite is missing
+LLM_MODE=mock streamlit run app.py --server.port 43147
+```
+
+### Mock / live LLM
+
+```bash
+LLM_MODE=mock streamlit run app.py --server.port 43147
+```
+
+The header shows **LLM MODE: MOCK**. No API key is required.
+
+Live mode (`LLM_MODE=live`) needs `OPENAI_API_KEY` in a local `.env` that is not committed. The dashboard never prints the key.
+
+### Dashboard sections
+
+1. **Command Center** — KPIs and today's top 10 (Module 3 rank)
+2. **Lead Prioritization** — filters and search
+3. **Lead Analysis** — CRM + model + priority, then optional Module 4 buttons
+4. **AI Sales Agent** — free-text task, tool trace, human approval
+5. **Demo / Trace** — Analyze LD-0027, Top 10 Today, Prepare LD-0013
+
+### Demo scenarios
+
+- Analyze LD-0027
+- Prepare today's top 10 (rank first, then actions on 10 leads only)
+- Prepare LD-0013 for outreach → APPROVE / EDIT / CANCEL
+
+CANCEL does not write `lead_insights`. Nothing is emailed.
+
+### Agentic workflow on the dashboard
+
+1. Enter a task or click a demo preset.
+2. `Run AI Sales Agent` calls the Module 5 LangGraph graph (not a second agent).
+3. The **execution trace** lists each tool: get lead → predict → priority → explain → recommend → (optional) outreach.
+4. If the graph hits `record_agent_recommendation`, Streamlit shows APPROVE / EDIT / CANCEL and resumes the same checkpointed thread.
+
+### Human approval
+
+The dashboard does not skip the LangGraph interrupt. APPROVE writes `lead_insights`. EDIT writes the edited action/message (still from the allowed action list). CANCEL leaves insights unchanged. Email is never sent.
 
 ## Intended agentic architecture
+
+```
+CRM
+↓
+Prediction (sklearn)
+↓
+Priority engine
+↓
+GenAI explanation / action / outreach
+↓
+LangGraph AI Sales Agent
+↓
+Streamlit Command Center
+```
 
 ```
                     ┌──────────────────────────┐
@@ -477,8 +538,8 @@ Same functions as the agent. Code will live in `dashboard/`.
 ## Repository layout
 
 ```
-app.py
-requirements.txt       # pandas, scikit-learn, joblib, langgraph
+app.py                 # streamlit run app.py
+requirements.txt       # pandas, scikit-learn, joblib, langgraph, streamlit
 README.md
 data/raw/leads.csv
 data/processed/leads.csv
@@ -500,8 +561,8 @@ dashboard/             # Module 6
 tests/
 ```
 
-## What this phase does not include
+## Known limits
 
-- No Streamlit dashboard yet
+- Synthetic CRM and model — demo evidence, not production accuracy
+- Mock LLM copy is deterministic templates unless LLM_MODE=live
 - The agent does not send email or override Module 2/3 numbers
-- Mock/live LLM copy is not evidence of real-world CRM accuracy

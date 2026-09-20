@@ -243,7 +243,7 @@ def main() -> None:
 
     leads = get_all_leads()
     if not leads:
-        raise SystemExit("CRM is empty. Run `python3 app.py` first.")
+        raise SystemExit("CRM is empty. Run `python3 -m src.bootstrap` first.")
     results = calculate_priorities(leads)
     save_priority_insights(results)
     top = rank_leads(leads, limit=DEFAULT_DAILY_CAPACITY)

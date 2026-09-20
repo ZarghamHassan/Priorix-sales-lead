@@ -17,7 +17,7 @@ def _print_block(title: str, body: str) -> None:
 def walkthrough(lead_id: str, client) -> None:
     lead = get_lead_by_id(lead_id)
     if lead is None:
-        raise SystemExit(f"Lead {lead_id} not in CRM. Run python3 app.py first.")
+        raise SystemExit(f"Lead {lead_id} not in CRM. Run `python3 -m src.bootstrap` first.")
     brief = build_brief(lead)
     facts = brief["facts"]
     models = brief["model_outputs"]
