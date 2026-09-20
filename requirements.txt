@@ -1,0 +1,8 @@
+# Phase 0 (architecture): standard library only. Run with Python 3.10+.
+#
+# Planned dependencies by module — add them when that module is built:
+#   Module 1  pandas
+#   Module 2  scikit-learn, joblib
+#   Module 4  openai (or another LLM SDK)
+#   Module 5  langgraph, langchain
+#   Module 6  streamlit
