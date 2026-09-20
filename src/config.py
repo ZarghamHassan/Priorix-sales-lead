@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Literal, Mapping
 
 PROJECT_NAME = "AI Sales-Lead Prioritization and Action Recommender"
-PROJECT_PHASE = "3-priority"
+PROJECT_PHASE = "4-genai"
 
 # Repository root (this file lives in src/)
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -31,6 +31,13 @@ DEFAULT_SEED = 42
 # Frozen "today" so generated dates stay stable across runs.
 REFERENCE_DATE = date(2026, 9, 20)
 
+LLM_MODE_DEFAULT = "mock"
+LLM_PROVIDER_DEFAULT = "openai"
+LLM_MODEL_DEFAULT = "gpt-4o-mini"
+LLM_TEMPERATURE = 0.2
+LLM_MAX_RETRIES = 2
+ENV_FILE = ROOT_DIR / ".env"
+
 BudgetLevel = Literal["low", "medium", "high", "enterprise"]
 
 LeadStatus = Literal[
@@ -43,14 +50,26 @@ LeadStatus = Literal[
     "lost",
 ]
 
+ALLOWED_ACTIONS = (
+    "Schedule Demo",
+    "Call Today",
+    "Send Personalized Email",
+    "Follow Up",
+    "Send Proposal Follow Up",
+    "Nurture",
+    "Do Not Prioritize",
+    "Senior Salesperson Review",
+)
+
 RecommendedAction = Literal[
-    "call",
-    "email",
-    "schedule_demo",
-    "send_proposal",
-    "nurture",
-    "disqualify",
-    "handoff",
+    "Schedule Demo",
+    "Call Today",
+    "Send Personalized Email",
+    "Follow Up",
+    "Send Proposal Follow Up",
+    "Nurture",
+    "Do Not Prioritize",
+    "Senior Salesperson Review",
 ]
 
 
@@ -283,12 +302,15 @@ class PriorityResult:
 
 @dataclass
 class Recommendation:
-    """Output of Module 4 — explanation, next action, and optional outreach."""
+    """Aggregate Module 4 view for a later agent tool surface."""
 
     lead_id: str
     explanation: str
     recommended_action: RecommendedAction
     outreach_draft: str = ""
+    urgency: str = ""
+    subject: str = ""
+    tone: str = "professional"
 
 
 # ---------------------------------------------------------------------------

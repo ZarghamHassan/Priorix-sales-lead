@@ -2,7 +2,7 @@
 
 MBA group-project prototype. A sales team should spend time on the leads most likely to convert, with a clear next action and a draft message — not a spreadsheet of hunches.
 
-**Current phase: Module 3 — AI priority scoring.** The CRM and conversion model are in place. LLM explanations, LangGraph, outreach, and Streamlit are not built yet.
+**Current phase: Module 4 — GenAI explanation, action, and outreach.** Scoring stays deterministic. LangGraph and Streamlit are not built yet.
 
 ## Objective
 
@@ -26,7 +26,7 @@ A full agent that predicts, explains, and writes to a CRM in one jump is hard to
 | Module 1 (done) | Repeatable fake CRM we can query and update |
 | Module 2 (done) | A conversion probability we can inspect |
 | Module 3 (done) | A transparent priority score on top of that probability |
-| Module 4 | Human-readable explanation, action, and outreach text |
+| Module 4 (done) | Human-readable explanation, action, and outreach text |
 | Module 5 | An agent that *calls* those capabilities instead of hiding logic inside one prompt |
 | Module 6 | A dashboard a non-technical audience can click through |
 
@@ -293,11 +293,86 @@ python3 -m src.priority_engine
 
 On the seed-42 CRM the highest score is **78.79 (MEDIUM)**. The HIGH band (80+) is defined and used when components are strong together; this noisy synthetic set simply does not produce many “perfect” leads. That is expected, not a bug.
 
+## Module 4 — GenAI explanation, action, outreach
+
+Purpose: turn **already-computed** CRM facts, conversion probabilities, and priority scores into salesperson-facing copy:
+
+1. Why is this lead ranked here? (`explain_lead`)
+2. What should we do next? (`recommend_action`)
+3. What should we say? (`generate_outreach`)
+
+The LLM does **not** recompute probability or priority. Those stay in Modules 2 and 3.
+
+**The CRM and model are synthetic MBA-demo data**, not a production customer database. Prompts require that caveat.
+
+### Architecture
+
+```
+src/llm/
+  brief.py      # packs FACTS vs MODEL OUTPUTS; no invented keys
+  prompts.py    # grounding + task instructions
+  schemas.py    # LeadExplanation, ActionRecommendation, OutreachMessage
+  client.py     # LLM_MODE=mock | live, OpenAI provider
+  mock.py       # deterministic offline responses
+  service.py    # public tools
+```
+
+Set `LLM_PROVIDER=openai` for the live provider. The client interface can later grow another vendor without changing `explain_lead`.
+
+### Environment
+
+Copy `.env.example` to `.env` (gitignored). Never commit a real key.
+
+| Variable | Meaning |
+| --- | --- |
+| `LLM_MODE` | `mock` (default, no network) or `live` |
+| `LLM_PROVIDER` | `openai` for live calls |
+| `OPENAI_API_KEY` | required when `LLM_MODE=live` |
+| `OPENAI_MODEL` | default `gpt-4o-mini` |
+
+Live mode without a key raises a clear `LLMConfigError`. Keys are not logged.
+
+```bash
+LLM_MODE=mock python3 -m src.llm
+```
+
+### Structured outputs
+
+- `LeadExplanation`: `summary`, `key_factors[]`, `caveats[]`
+- `ActionRecommendation`: `recommended_action`, `urgency`, `rationale`, `confidence`
+- `OutreachMessage`: `subject`, `message`, `tone`
+- `Recommendation` in `src/config.py` still aggregates explanation + action + draft for a future agent
+
+Malformed JSON is retried then rejected. Invalid actions are rejected. The CRM is not written by these functions.
+
+### Allowed actions
+
+- Schedule Demo
+- Call Today
+- Send Personalized Email
+- Follow Up
+- Send Proposal Follow Up
+- Nurture
+- Do Not Prioritize
+- Senior Salesperson Review
+
+### Hallucination safeguards
+
+The prompt separates **FACTS** (CRM), **MODEL OUTPUTS** (probability/priority), and **INTERPRETATION**. The model is told not to invent decision-maker names, products, prices, competitors, conversations, pain points, or commitments. Unavailable items are listed explicitly. The application brief only includes a fixed CRM field set.
+
+### Example workflow
+
+```python
+from database.database import get_lead_by_id
+from src.llm import explain_lead, generate_outreach, recommend_action
+
+lead = get_lead_by_id("LD-0027")
+print(explain_lead(lead).to_dict())
+print(recommend_action(lead).to_dict())
+print(generate_outreach(lead).to_dict())
+```
+
 ## Remaining modules
-
-### Module 4 — LLM explanation + recommendation (not started)
-
-Tools: `explain_lead()`, `recommend_action()`, `generate_outreach()`.
 
 ### Module 5 — LangGraph sales agent (not started)
 
@@ -357,6 +432,7 @@ src/config.py
 src/data_generator.py
 src/data_cleaning.py
 src/priority_engine.py
+src/llm/               # Module 4
 models/train_model.py
 models/predictor.py
 models/preprocessing.py
@@ -370,5 +446,6 @@ tests/
 
 ## What this phase does not include
 
-- No LLM copy, LangGraph graph, outreach drafts, or Streamlit app
-- No `tools/` wrappers yet — call `src.priority_engine.calculate_priority` directly
+- No LangGraph agent, no Streamlit dashboard
+- No `tools/` wrappers yet — call `src.llm.explain_lead` / `recommend_action` / `generate_outreach` directly
+- Do not treat mock or live LLM copy as evidence of real-world CRM accuracy
