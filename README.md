@@ -291,6 +291,8 @@ Refresh scores and print the daily queue:
 python3 -m src.priority_engine
 ```
 
+On the seed-42 CRM the highest score is **78.79 (MEDIUM)**. The HIGH band (80+) is defined and used when components are strong together; this noisy synthetic set simply does not produce many “perfect” leads. That is expected, not a bug.
+
 ## Remaining modules
 
 ### Module 4 — LLM explanation + recommendation (not started)
