@@ -1,0 +1,149 @@
+{
+  "model_name": "RandomForest",
+  "training_seed": 42,
+  "reference_date": "2026-09-20",
+  "decision_threshold": 0.5,
+  "selection_rule": "Select the candidate with the highest mean ROC-AUC from stratified 5-fold cross-validation on the training split. Break ties with mean PR-AUC, then mean F1. Accuracy is reported but is not the selection criterion because this is a ranking / prioritization problem with a minority conversion class. The holdout test set is evaluated once after selection.",
+  "feature_names_raw": [
+    "company_size",
+    "annual_revenue_cr",
+    "website_visits",
+    "emails_sent",
+    "emails_opened",
+    "previous_calls",
+    "days_since_last_contact",
+    "lead_age_days",
+    "email_open_rate",
+    "demo_requested",
+    "decision_maker_identified",
+    "previous_conversion",
+    "industry",
+    "location",
+    "budget_level"
+  ],
+  "transformed_feature_names": [
+    "num__company_size",
+    "num__annual_revenue_cr",
+    "num__website_visits",
+    "num__emails_sent",
+    "num__emails_opened",
+    "num__previous_calls",
+    "num__days_since_last_contact",
+    "num__lead_age_days",
+    "num__email_open_rate",
+    "num__demo_requested",
+    "num__decision_maker_identified",
+    "num__previous_conversion",
+    "cat__industry_Education",
+    "cat__industry_Energy",
+    "cat__industry_FinTech",
+    "cat__industry_Healthcare",
+    "cat__industry_Logistics",
+    "cat__industry_Manufacturing",
+    "cat__industry_Professional Services",
+    "cat__industry_Retail",
+    "cat__industry_SaaS",
+    "cat__industry_Telecom",
+    "cat__location_Ahmedabad, India",
+    "cat__location_Bengaluru, India",
+    "cat__location_Chennai, India",
+    "cat__location_Delhi NCR, India",
+    "cat__location_Dubai, UAE",
+    "cat__location_Hyderabad, India",
+    "cat__location_Jaipur, India",
+    "cat__location_Kolkata, India",
+    "cat__location_Mumbai, India",
+    "cat__location_Pune, India",
+    "cat__location_Singapore",
+    "cat__budget_level_enterprise",
+    "cat__budget_level_high",
+    "cat__budget_level_low",
+    "cat__budget_level_medium"
+  ],
+  "numeric_features": [
+    "company_size",
+    "annual_revenue_cr",
+    "website_visits",
+    "emails_sent",
+    "emails_opened",
+    "previous_calls",
+    "days_since_last_contact",
+    "lead_age_days",
+    "email_open_rate",
+    "demo_requested",
+    "decision_maker_identified",
+    "previous_conversion"
+  ],
+  "categorical_features": [
+    "industry",
+    "location",
+    "budget_level"
+  ],
+  "excluded_fields": [
+    "lead_id",
+    "company_name",
+    "converted"
+  ],
+  "train_size": 400,
+  "test_size": 100,
+  "class_counts": {
+    "all": {
+      "converted_0": 371,
+      "converted_1": 129
+    },
+    "train": {
+      "converted_0": 297,
+      "converted_1": 103
+    },
+    "test": {
+      "converted_0": 74,
+      "converted_1": 26
+    }
+  },
+  "cv_metrics": {
+    "LogisticRegression": {
+      "roc_auc": 0.662927,
+      "pr_auc": 0.422886,
+      "accuracy": 0.6475,
+      "precision": 0.385165,
+      "recall": 0.599524,
+      "f1": 0.463287
+    },
+    "RandomForest": {
+      "roc_auc": 0.682134,
+      "pr_auc": 0.419637,
+      "accuracy": 0.675,
+      "precision": 0.400418,
+      "recall": 0.512381,
+      "f1": 0.442672
+    }
+  },
+  "holdout_metrics": {
+    "LogisticRegression": {
+      "roc_auc": 0.660603,
+      "pr_auc": 0.47026,
+      "accuracy": 0.59,
+      "precision": 0.333333,
+      "recall": 0.576923,
+      "f1": 0.422535
+    },
+    "RandomForest": {
+      "roc_auc": 0.659044,
+      "pr_auc": 0.463254,
+      "accuracy": 0.67,
+      "precision": 0.405405,
+      "recall": 0.576923,
+      "f1": 0.47619
+    }
+  },
+  "selected_holdout_metrics": {
+    "roc_auc": 0.659044,
+    "pr_auc": 0.463254,
+    "accuracy": 0.67,
+    "precision": 0.405405,
+    "recall": 0.576923,
+    "f1": 0.47619
+  },
+  "training_completed_at_utc": "2026-09-20T21:24:08Z",
+  "notes": "Holdout metrics are a single final evaluation after model selection on training CV. Do not retune using the test set. The model is trained on synthetic CRM data; treat metrics as demo evidence, not production accuracy."
+}

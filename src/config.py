@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Literal, Mapping
 
 PROJECT_NAME = "AI Sales-Lead Prioritization and Action Recommender"
-PROJECT_PHASE = "1-crm"
+PROJECT_PHASE = "2-prediction"
 
 # Repository root (this file lives in src/)
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -20,6 +20,7 @@ DATA_RAW_DIR = ROOT_DIR / "data" / "raw"
 DATA_PROCESSED_DIR = ROOT_DIR / "data" / "processed"
 DATABASE_DIR = ROOT_DIR / "database"
 MODELS_DIR = ROOT_DIR / "models"
+MODEL_ARTIFACTS_DIR = MODELS_DIR / "artifacts"
 
 RAW_LEADS_CSV = DATA_RAW_DIR / "leads.csv"
 PROCESSED_LEADS_CSV = DATA_PROCESSED_DIR / "leads.csv"

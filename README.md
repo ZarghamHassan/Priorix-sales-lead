@@ -2,7 +2,7 @@
 
 MBA group-project prototype. A sales team should spend time on the leads most likely to convert, with a clear next action and a draft message — not a spreadsheet of hunches.
 
-**Current phase: Module 1 — CRM + synthetic lead database.** The predictive model, priority engine, LLM, LangGraph agent, and Streamlit dashboard are not built yet.
+**Current phase: Module 2 — conversion prediction.** The CRM is in place and a conversion model is trained. Priority scoring, LLM, LangGraph, and Streamlit are not built yet.
 
 ## Objective
 
@@ -24,7 +24,7 @@ A full agent that predicts, explains, and writes to a CRM in one jump is hard to
 | --- | --- |
 | 0 | Layout, contracts, tool names |
 | Module 1 (done) | Repeatable fake CRM we can query and update |
-| Module 2 | A conversion probability we can inspect |
+| Module 2 (done) | A conversion probability we can inspect |
 | Module 3 | A transparent priority score on top of that probability |
 | Module 4 | Human-readable explanation, action, and outreach text |
 | Module 5 | An agent that *calls* those capabilities instead of hiding logic inside one prompt |
@@ -74,7 +74,7 @@ Raw output: `data/raw/leads.csv`. After validation (no silent repairs): `data/pr
 
 ### How to initialize the database
 
-Python 3.10+. Standard library only.
+Python 3.10+. Module 1 uses the standard library only. Module 2 needs the packages in `requirements.txt`.
 
 ```bash
 python3 app.py
@@ -111,11 +111,105 @@ Other helpers: `initialize_database()`, `insert_leads()`, `get_all_leads()`, `co
 python3 -m unittest discover -s tests -v
 ```
 
-## The remaining modules
+## Module 2 — Predictive conversion model
 
-### Module 2 — Predictive conversion model (not started)
+Purpose: estimate **P(converted = 1)** for one B2B lead so later modules can rank and explain. This is a probability, not a priority score and not an LLM explanation.
 
-Train a simple conversion model on the CRM `converted` label. Persist under `models/`. Tool: `predict_conversion()`.
+The future agent will call `predict_conversion(lead)`. Training is a separate command; scoring only loads saved artifacts.
+
+### What the model predicts
+
+Given CRM activity and firmographics, the model returns:
+
+- `probability` — number between 0 and 1
+- `predicted_class` — 1 if probability ≥ 0.5, else 0
+- `model_name` — which algorithm was selected
+
+It does **not** decide who sales should call next (Module 3) and does **not** write a paragraph of reasoning (Module 4).
+
+### Features used
+
+Loaded from the Module 1 CRM (`get_all_leads()`), never from a second dataset.
+
+| Included | Role |
+| --- | --- |
+| `industry`, `location`, `budget_level` | Categorical (one-hot; unknown levels ignored) |
+| `company_size`, `annual_revenue_cr` | Firm size / opportunity scale |
+| `website_visits`, `emails_sent`, `emails_opened`, `previous_calls` | Engagement |
+| `demo_requested`, `decision_maker_identified`, `previous_conversion` | Sales-process flags (0/1) |
+| `days_since_last_contact` | Recency |
+| `lead_age_days` | Derived from `lead_created_date` vs fixed reference **2026-09-20** |
+| `email_open_rate` | Derived: opened / sent |
+
+**Never used:** `lead_id`, `company_name`, `converted` (the last is the label only). The system clock is not used as a feature.
+
+Preprocessing is an sklearn `ColumnTransformer` inside a `Pipeline` (median impute + scale for numerics; most-frequent impute + one-hot for categoricals).
+
+### Models tested
+
+Both trained with seed **42**, `class_weight="balanced"`, stratified **80/20** train/test (400 / 100), then **5-fold stratified CV on the training set only**.
+
+| Model | Train CV ROC-AUC | Train CV PR-AUC | Train CV F1 | Holdout ROC-AUC | Holdout precision | Holdout recall | Holdout F1 | Holdout accuracy |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Logistic Regression | 0.663 | 0.423 | 0.463 | 0.661 | 0.333 | 0.577 | 0.423 | 0.590 |
+| **Random Forest (selected)** | **0.682** | 0.420 | 0.443 | **0.659** | **0.405** | **0.577** | **0.476** | **0.670** |
+
+Class counts: 129 converted / 371 not converted (test split: 26 / 74).
+
+### Evaluation methodology
+
+1. Fit each candidate inside the same preprocessing pipeline.
+2. Compare **mean ROC-AUC** on training-set CV (tie-break: PR-AUC, then F1). Accuracy is recorded but **not** used to pick a winner — most leads do not convert, so a dummy “always 0” model would look accurate.
+3. Lock the winner, then score the holdout **once**. The test set is not used to retune.
+
+Random Forest won on CV ROC-AUC (0.682 vs 0.663). Holdout ranking quality is similar for both (~0.66 ROC-AUC); we still keep Forest because selection was not allowed to peek at the test set.
+
+### How to train
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m models.train_model
+```
+
+Writes:
+
+- `models/artifacts/model.joblib`
+- `models/artifacts/preprocessor.joblib`
+- `models/artifacts/metadata.json`
+
+### How to make a prediction
+
+```python
+from database.database import get_lead_by_id
+from models.predictor import predict_conversion, get_prediction_factors
+
+lead = get_lead_by_id("LD-0027")
+print(predict_conversion(lead))
+print(get_prediction_factors(lead))
+```
+
+`get_prediction_factors` is a structured helper for a future LLM (coefficients or importances), not the final salesperson explanation.
+
+### Example (CRM lead LD-0027)
+
+Stand-in for a slide “L027” example. Brightwell Cloud Works, Manufacturing, Hyderabad; demo requested; 7 website visits; 3 of 7 emails opened; last contact 7 days ago. Actual label: not converted.
+
+| | |
+| --- | --- |
+| Predicted probability | 0.37 |
+| Predicted class | 0 |
+| Model | RandomForest |
+
+Top **global** Random Forest importances (same ranking for every lead): email open rate, days since last contact, website visits, demo requested, annual revenue, company size.
+
+### Limitations (synthetic data)
+
+- Labels were generated with a noisy rule in Module 1. Metrics show the model can recover some of that signal; they are **not** a claim about real CRM accuracy.
+- 500 rows is a teaching sample. ROC-AUC around 0.66 is modest and expected with injected noise.
+- `predicted_class` at threshold 0.5 is a convenience. Prioritization should use the **probability**.
+- Unseen industries/locations do not crash scoring (one-hot `handle_unknown="ignore"`), but the model has no real-world knowledge of those segments.
+
+## Remaining modules
 
 ### Module 3 — Priority scoring engine (not started)
 
@@ -172,17 +266,21 @@ Same functions as the agent. Code will live in `dashboard/`.
 ## Repository layout
 
 ```
-app.py                 # Module 1 CRM setup (python3 app.py)
-requirements.txt       # no third-party packages required yet
+app.py
+requirements.txt       # pandas, scikit-learn, joblib
 README.md
-data/raw/leads.csv     # generated snapshot
+data/raw/leads.csv
 data/processed/leads.csv
 database/crm.db        # created locally by app.py
-database/database.py   # SQLite CRM API
-src/config.py          # Lead contract, paths, seed
+database/database.py
+src/config.py
 src/data_generator.py
 src/data_cleaning.py
-models/                # Module 2
+models/train_model.py
+models/predictor.py
+models/preprocessing.py
+models/model_selection.py
+models/artifacts/      # trained pipeline + metadata
 agent/                 # Module 5
 tools/                 # agent wrappers (later)
 dashboard/             # Module 6
@@ -191,6 +289,6 @@ tests/
 
 ## What this phase does not include
 
-- No machine learning, conversion model, or published accuracy claims
-- No priority scoring, LLM calls, LangGraph graph, or Streamlit app
-- No `tools/` wrappers yet — CRM access is via `database.database`
+- No priority scoring, LLM copy, LangGraph graph, or Streamlit app
+- No `tools/` wrappers yet — call `models.predictor.predict_conversion` directly
+- No claims that these metrics will transfer to a live corporate CRM
