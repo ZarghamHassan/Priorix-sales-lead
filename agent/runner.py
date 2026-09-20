@@ -144,7 +144,6 @@ def main() -> None:
     print(json.dumps(report["execution_trace"], indent=2))
     print("\n=== FINAL RESULT ===")
     print(report.get("execution_summary") or report.get("final_recommendation"))
-    _ = DEFAULT_DAILY_CAPACITY
 
 
 if __name__ == "__main__":
