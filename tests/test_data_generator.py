@@ -47,7 +47,7 @@ class GenerateLeadsTests(unittest.TestCase):
         self.assertGreater(converted, 20)
         self.assertLess(converted, 250)
         self.assertGreater(rate, 0.08)
-        self.assertLess(rate, 0.45)
+        self.assertLess(rate, 0.35)
 
     def test_strong_signals_are_not_deterministic(self) -> None:
         strong_losses = [

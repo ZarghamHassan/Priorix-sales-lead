@@ -1,0 +1,501 @@
+lead_id,company_name,industry,location,company_size,annual_revenue_cr,website_visits,emails_sent,emails_opened,previous_calls,demo_requested,budget_level,decision_maker_identified,days_since_last_contact,previous_conversion,lead_created_date,converted
+LD-0001,Keystone Retail LLP,Energy,"Delhi NCR, India",10947,1877.60,7,17,5,0,0,high,0,93,0,2025-11-07,0
+LD-0002,Zenith Steel International,Education,"Delhi NCR, India",207,43.01,19,3,3,5,1,medium,1,25,0,2025-07-13,0
+LD-0003,Lotus Mobility Labs,FinTech,"Dubai, UAE",543,90.02,34,2,2,3,1,medium,1,24,0,2025-12-01,0
+LD-0004,Marigold Freight Labs,Energy,"Mumbai, India",150,23.14,10,3,3,0,0,medium,0,6,0,2026-01-30,0
+LD-0005,Granite Diagnostics Works,Manufacturing,"Bengaluru, India",85,26.64,13,10,6,2,1,low,0,17,0,2026-01-31,0
+LD-0006,Vanguard Agri Systems,Healthcare,Singapore,5621,706.92,6,12,4,1,0,enterprise,1,12,0,2025-04-11,0
+LD-0007,Summit Textiles Pvt Ltd,Professional Services,"Jaipur, India",20,6.13,21,4,2,2,1,low,1,67,0,2025-06-06,1
+LD-0008,Northstar Textiles Labs,SaaS,"Chennai, India",22,1.13,4,10,4,1,0,low,0,47,0,2026-02-19,0
+LD-0009,Nova Media International,Retail,"Mumbai, India",595,98.93,7,14,8,0,0,high,0,64,0,2025-07-10,0
+LD-0010,Aurora Motors Systems,Telecom,"Mumbai, India",59,8.09,35,5,3,1,1,low,0,74,0,2026-02-21,1
+LD-0011,Nova Mobility International,Manufacturing,"Kolkata, India",16,4.26,14,12,7,1,0,low,0,34,0,2025-08-31,0
+LD-0012,Ridge Biosciences Solutions,Manufacturing,"Bengaluru, India",119,15.68,5,15,5,0,1,medium,0,37,0,2025-07-08,0
+LD-0013,Ridge Security Industries,Logistics,"Chennai, India",5480,1769.94,19,15,9,0,1,enterprise,0,25,1,2026-05-06,1
+LD-0014,Pinnacle Agri Group,Healthcare,"Kolkata, India",9399,798.62,9,6,5,1,0,enterprise,1,13,1,2025-07-08,1
+LD-0015,Helix Mobility Group,SaaS,"Hyderabad, India",323,67.18,5,7,1,4,1,high,0,54,1,2026-04-11,0
+LD-0016,Aurora Agri Pvt Ltd,Logistics,"Pune, India",485,85.98,11,15,12,2,0,high,0,19,0,2025-10-20,1
+LD-0017,Silverline Security Group,Telecom,"Dubai, UAE",320,63.69,6,6,3,3,1,high,1,45,0,2025-03-31,0
+LD-0018,Zenith Software Works,Energy,"Pune, India",120,30.82,38,14,4,2,1,medium,1,21,1,2025-05-16,1
+LD-0019,Atlas Insurance International,SaaS,"Delhi NCR, India",10500,423.25,11,6,2,1,0,enterprise,1,68,0,2025-07-21,0
+LD-0020,Zenith Infra Solutions,Professional Services,"Delhi NCR, India",198,58.15,18,5,1,1,1,high,0,7,0,2025-12-02,0
+LD-0021,Atlas Cloud Systems,SaaS,"Jaipur, India",1570,166.83,4,15,9,2,0,high,0,87,0,2025-07-06,0
+LD-0022,Keystone Textiles Pvt Ltd,FinTech,"Chennai, India",316,88.09,32,12,6,5,1,high,1,17,0,2026-03-17,0
+LD-0023,Silverline Steel Pvt Ltd,Education,"Bengaluru, India",87,6.47,11,17,3,0,0,high,0,127,0,2025-06-18,1
+LD-0024,Pulse Agri Technologies,Retail,"Pune, India",26,6.93,27,5,2,2,0,low,0,93,0,2026-01-25,0
+LD-0025,Ember Motors Labs,Healthcare,"Chennai, India",9293,410.45,33,18,8,3,0,high,1,0,0,2025-12-23,0
+LD-0026,Vanguard Steel International,SaaS,"Ahmedabad, India",165,83.72,2,16,8,0,1,high,1,104,0,2026-04-18,0
+LD-0027,Brightwell Cloud Works,Manufacturing,"Hyderabad, India",81,24.37,7,7,3,2,1,medium,0,7,0,2026-02-04,0
+LD-0028,Lumen Chemicals LLP,Logistics,Singapore,76,19.97,9,11,3,5,1,high,1,47,0,2025-10-03,0
+LD-0029,Keystone Chemicals Works,Retail,Singapore,2279,113.14,3,15,7,1,0,high,0,18,0,2026-01-23,0
+LD-0030,Silverline Mobility Holdings,Logistics,"Chennai, India",567,55.41,29,10,6,9,1,medium,0,71,0,2025-07-06,1
+LD-0031,Lotus Security LLP,Logistics,Singapore,130,34.54,21,13,5,3,0,medium,1,63,1,2026-02-14,1
+LD-0032,Brightwell Motors International,FinTech,"Kolkata, India",212,37.00,27,15,8,4,0,enterprise,1,27,0,2025-05-02,0
+LD-0033,Quanta Health Solutions,Energy,"Bengaluru, India",2158,429.98,15,5,1,1,0,enterprise,0,72,0,2025-08-13,0
+LD-0034,Orbit Payments Pvt Ltd,Retail,"Hyderabad, India",286,36.24,20,14,14,5,0,high,1,22,0,2026-06-23,0
+LD-0035,Copper Analytics International,SaaS,Singapore,146,31.51,13,13,7,2,0,medium,0,15,0,2026-06-19,0
+LD-0036,Northstar Robotics Ltd,Professional Services,"Dubai, UAE",174,102.80,26,6,5,4,1,high,1,24,0,2025-04-19,1
+LD-0037,Pulse Biosciences Technologies,Telecom,"Jaipur, India",104,6.90,14,8,0,0,0,medium,0,22,0,2025-10-17,0
+LD-0038,Nova Agri LLP,SaaS,"Mumbai, India",556,100.27,28,6,6,2,1,medium,0,31,1,2026-02-21,1
+LD-0039,Lumen Insurance Industries,Telecom,"Delhi NCR, India",544,78.27,22,8,4,1,0,enterprise,0,34,0,2025-05-26,0
+LD-0040,Vanguard Infra Labs,Education,"Delhi NCR, India",51,14.62,20,15,10,11,0,high,1,6,0,2026-07-22,0
+LD-0041,Kite Pharma Holdings,Telecom,"Bengaluru, India",14,3.20,14,12,6,1,0,low,0,25,0,2026-06-19,1
+LD-0042,Aether Analytics LLP,Manufacturing,"Kolkata, India",7414,1098.43,30,10,3,5,0,enterprise,1,4,0,2025-12-08,0
+LD-0043,Orbit Insurance Ltd,Energy,"Ahmedabad, India",156,80.15,27,16,10,5,0,medium,0,13,0,2025-07-31,1
+LD-0044,Summit Agri Pvt Ltd,Logistics,Singapore,130,15.40,9,14,5,4,0,high,0,83,1,2025-06-11,1
+LD-0045,Copper Media Ltd,FinTech,Singapore,435,43.97,11,8,3,0,0,medium,0,22,0,2025-04-08,1
+LD-0046,Lotus Robotics Labs,Healthcare,"Pune, India",2242,114.18,17,4,4,0,1,high,0,10,0,2025-09-09,1
+LD-0047,Aether Pharma Holdings,FinTech,"Kolkata, India",355,83.77,42,2,1,0,1,high,1,69,0,2025-04-02,0
+LD-0048,Quanta Retail International,Education,"Mumbai, India",38,7.62,10,15,3,0,0,low,1,95,0,2025-12-19,0
+LD-0049,Pinnacle Pharma Works,Professional Services,"Hyderabad, India",2255,375.55,31,4,4,4,0,enterprise,1,0,0,2026-06-29,1
+LD-0050,Northstar Logistics Industries,SaaS,"Hyderabad, India",132,14.78,19,9,3,1,0,medium,1,53,0,2025-06-07,0
+LD-0051,Oakridge Textiles Ltd,Telecom,"Chennai, India",168,50.68,13,3,2,0,1,high,1,87,0,2025-12-29,0
+LD-0052,Harbor Logistics Labs,SaaS,"Pune, India",1299,351.28,38,3,1,2,0,enterprise,1,98,0,2026-02-13,0
+LD-0053,Atlas Infra Pvt Ltd,Professional Services,"Chennai, India",323,79.25,17,10,8,3,1,medium,0,19,0,2025-11-22,0
+LD-0054,Summit Mobility Solutions,SaaS,Singapore,63,10.26,4,3,1,1,1,medium,0,163,1,2025-10-12,0
+LD-0055,Cinder Diagnostics Technologies,Telecom,"Mumbai, India",21,3.15,26,15,4,2,0,low,0,2,0,2026-02-07,0
+LD-0056,Marigold Biosciences Works,Logistics,"Bengaluru, India",6180,1395.99,19,5,1,2,0,enterprise,0,56,0,2026-01-22,0
+LD-0057,Orbit Motors International,Energy,"Mumbai, India",31,5.50,21,6,4,7,1,low,1,8,0,2026-02-22,0
+LD-0058,Pinnacle Health International,Manufacturing,"Mumbai, India",202,37.01,9,4,1,1,0,medium,0,117,0,2025-07-28,0
+LD-0059,Nova Insurance Systems,Retail,Singapore,538,70.33,4,18,2,0,0,medium,1,80,0,2026-03-17,0
+LD-0060,Ironclad Retail Works,FinTech,"Bengaluru, India",62,14.37,8,18,6,2,0,high,0,52,0,2026-06-20,0
+LD-0061,Saffron Payments Ltd,Energy,"Jaipur, India",548,32.04,6,18,9,0,1,high,1,27,0,2025-12-27,0
+LD-0062,Cobalt Software Holdings,SaaS,"Pune, India",103,20.22,22,11,7,1,0,medium,0,10,0,2025-07-16,0
+LD-0063,Atlas Cloud Group,Professional Services,"Bengaluru, India",361,62.18,11,10,4,0,0,high,1,4,0,2025-09-19,0
+LD-0064,Summit Retail Labs,Manufacturing,"Bengaluru, India",109,17.47,13,13,10,6,1,medium,1,67,1,2025-07-01,0
+LD-0065,Cinder Logistics International,Professional Services,"Bengaluru, India",17,1.49,7,11,1,1,0,low,0,15,0,2025-07-29,0
+LD-0066,Aether Security Group,Retail,"Chennai, India",395,78.50,18,4,3,2,0,high,0,14,0,2025-04-19,0
+LD-0067,Forge Infra Works,Retail,"Kolkata, India",406,54.74,16,18,12,2,0,high,1,11,0,2025-08-25,1
+LD-0068,Zenith Diagnostics Solutions,Retail,"Chennai, India",34,2.09,22,5,3,1,1,low,0,83,0,2025-04-11,0
+LD-0069,Marigold Software Works,FinTech,"Bengaluru, India",190,81.30,12,5,4,8,0,medium,0,8,0,2026-09-10,0
+LD-0070,Summit Analytics Industries,Education,"Hyderabad, India",305,72.54,11,14,3,0,0,medium,0,90,0,2025-05-24,0
+LD-0071,Ember Cloud Group,SaaS,Singapore,5709,1167.85,8,10,6,3,0,enterprise,1,20,0,2026-05-17,1
+LD-0072,Marigold Media International,Telecom,"Hyderabad, India",715,249.62,17,10,5,8,1,enterprise,0,7,1,2025-06-16,1
+LD-0073,Lumen Steel Ltd,FinTech,"Pune, India",7599,856.46,13,4,3,4,0,enterprise,0,62,0,2026-01-10,0
+LD-0074,Cinder Biosciences Pvt Ltd,Education,"Chennai, India",58,22.39,40,8,8,3,0,medium,1,26,0,2026-01-22,0
+LD-0075,Cedar Freight LLP,Retail,"Delhi NCR, India",11538,1885.24,8,10,7,1,0,enterprise,1,3,0,2026-03-08,0
+LD-0076,Ironclad Retail Labs,Logistics,"Mumbai, India",445,90.98,22,13,10,1,1,high,0,11,0,2026-04-20,1
+LD-0077,Brightwell Motors LLP,Logistics,"Delhi NCR, India",17,2.24,14,8,6,3,1,low,1,23,0,2026-05-22,1
+LD-0078,Vanguard Biosciences Holdings,FinTech,"Mumbai, India",1823,231.79,17,2,1,5,1,high,0,3,0,2026-01-23,1
+LD-0079,Meridian Foods LLP,Energy,"Chennai, India",296,54.55,13,15,6,3,0,high,1,3,1,2025-06-11,1
+LD-0080,Ember Foods Group,Energy,"Chennai, India",539,61.43,13,10,7,5,1,high,1,26,1,2025-08-25,1
+LD-0081,Falcon Cloud International,FinTech,Singapore,353,48.62,8,17,9,2,0,medium,1,7,0,2025-06-27,0
+LD-0082,Vanguard Biosciences Technologies,FinTech,"Bengaluru, India",143,7.42,7,10,3,1,0,medium,0,89,0,2026-06-14,0
+LD-0083,Harbor Payments LLP,SaaS,"Pune, India",455,56.23,12,16,7,5,0,high,1,6,0,2025-07-16,0
+LD-0084,Silverline Cloud Holdings,Logistics,"Jaipur, India",118,33.52,16,5,2,2,0,low,0,26,0,2026-05-09,0
+LD-0085,Oakridge Energy Group,FinTech,"Delhi NCR, India",598,41.87,17,16,9,1,0,medium,0,108,0,2025-11-17,0
+LD-0086,Keystone Payments International,SaaS,"Pune, India",253,55.66,17,16,7,2,0,medium,1,64,0,2026-07-06,0
+LD-0087,Nimbus Software Technologies,Energy,"Chennai, India",376,65.72,11,5,3,3,1,medium,0,6,0,2025-12-22,1
+LD-0088,Cedar Software International,Professional Services,"Ahmedabad, India",904,277.84,39,11,4,1,0,high,0,58,0,2025-11-06,0
+LD-0089,Meridian Cloud Systems,Professional Services,"Hyderabad, India",344,107.21,7,7,5,3,1,high,1,3,0,2026-09-03,0
+LD-0090,Pulse Diagnostics Systems,Retail,"Jaipur, India",10814,474.32,25,4,3,2,0,enterprise,0,18,0,2026-07-23,0
+LD-0091,Granite Textiles Industries,Energy,"Jaipur, India",4672,1316.73,6,17,6,5,0,high,1,56,0,2026-04-27,0
+LD-0092,Lotus Cloud International,Retail,"Jaipur, India",127,22.28,14,7,4,1,0,medium,0,30,0,2025-07-27,0
+LD-0093,Falcon Health Systems,Education,"Mumbai, India",5946,1406.37,7,7,1,0,0,high,0,14,0,2025-07-06,1
+LD-0094,Nimbus Diagnostics Pvt Ltd,Telecom,Singapore,301,104.09,16,8,4,3,0,medium,0,23,0,2025-12-16,1
+LD-0095,Harbor Diagnostics International,Energy,"Chennai, India",77,9.22,22,15,2,3,0,low,1,64,0,2026-02-04,0
+LD-0096,Orbit Mobility LLP,Manufacturing,"Bengaluru, India",648,140.50,11,3,1,1,0,enterprise,0,79,0,2026-02-09,0
+LD-0097,Bluepeak Agri Group,Retail,"Mumbai, India",2334,396.53,13,8,1,0,0,enterprise,0,28,0,2026-08-02,0
+LD-0098,Brightwell Robotics Group,FinTech,"Pune, India",150,12.46,19,8,4,4,0,medium,1,31,0,2026-04-25,0
+LD-0099,Brightwell Logistics Works,Professional Services,"Chennai, India",656,139.43,13,14,5,0,0,enterprise,0,27,0,2026-01-21,0
+LD-0100,Saffron Media Holdings,Education,"Delhi NCR, India",4140,1006.16,32,11,3,2,1,enterprise,1,32,0,2026-03-22,1
+LD-0101,Meridian Analytics Group,Telecom,"Dubai, UAE",1970,155.38,6,17,8,1,0,enterprise,1,98,0,2025-09-13,0
+LD-0102,Willow Pharma Group,Retail,"Delhi NCR, India",4080,1233.91,3,6,3,0,0,enterprise,0,113,0,2025-08-08,0
+LD-0103,Atlas Robotics Group,Professional Services,"Chennai, India",2132,416.17,6,7,5,8,0,high,0,25,0,2025-11-13,0
+LD-0104,Pulse Energy Holdings,FinTech,"Mumbai, India",432,68.35,34,10,7,2,1,medium,0,14,0,2025-04-01,1
+LD-0105,Horizon Infra Holdings,Telecom,Singapore,422,74.88,9,18,5,1,0,high,0,110,0,2026-02-16,0
+LD-0106,Silverline Textiles Systems,FinTech,"Dubai, UAE",1097,230.85,10,9,4,1,0,high,1,80,0,2025-08-15,0
+LD-0107,Atlas Software Systems,Retail,"Pune, India",137,32.40,10,14,4,1,0,medium,0,42,1,2025-07-11,0
+LD-0108,Vanguard Mobility Works,Energy,"Kolkata, India",42,8.93,10,15,3,0,0,high,0,89,0,2025-06-07,0
+LD-0109,Summit Cloud Group,Logistics,"Delhi NCR, India",164,45.52,19,11,4,2,1,medium,0,72,0,2026-01-27,0
+LD-0110,Zenith Pharma Group,Manufacturing,"Hyderabad, India",2313,437.73,16,4,4,2,0,high,1,29,0,2026-03-03,0
+LD-0111,Horizon Mobility Solutions,FinTech,"Delhi NCR, India",1703,154.05,5,14,7,0,1,enterprise,1,45,0,2025-12-24,0
+LD-0112,Willow Retail Pvt Ltd,Telecom,"Hyderabad, India",1449,290.28,7,18,3,1,1,enterprise,0,65,0,2026-02-07,0
+LD-0113,Cobalt Diagnostics Holdings,Telecom,"Jaipur, India",10124,847.90,16,15,9,3,0,enterprise,1,8,0,2025-11-05,1
+LD-0114,Forge Retail Pvt Ltd,Energy,"Delhi NCR, India",56,28.46,5,7,3,2,1,low,0,32,0,2026-01-23,0
+LD-0115,Saffron Steel Group,Healthcare,"Jaipur, India",24,3.69,11,18,10,2,1,low,0,76,0,2025-11-23,0
+LD-0116,Harbor Steel Industries,Energy,"Hyderabad, India",7607,2079.81,17,7,0,2,0,high,1,20,0,2025-12-29,0
+LD-0117,Nimbus Diagnostics Ltd,SaaS,"Jaipur, India",537,104.71,11,12,1,1,0,medium,0,15,0,2025-11-15,0
+LD-0118,Redwood Robotics Holdings,Education,"Hyderabad, India",81,27.44,2,8,0,0,0,medium,0,27,0,2026-08-09,1
+LD-0119,Brightwell Payments Works,Retail,"Ahmedabad, India",63,34.63,10,3,1,0,0,high,0,83,0,2025-07-30,0
+LD-0120,Orbit Motors Group,FinTech,"Bengaluru, India",10499,818.84,29,9,6,5,1,high,1,74,0,2025-12-18,0
+LD-0121,Keystone Motors Solutions,Logistics,"Pune, India",206,35.58,17,4,4,4,0,medium,0,22,0,2026-08-15,0
+LD-0122,Pulse Robotics Group,SaaS,Singapore,49,12.53,10,2,1,1,0,medium,1,68,0,2025-12-17,0
+LD-0123,Summit Media Systems,Telecom,"Pune, India",6329,360.92,7,5,3,7,0,high,1,11,0,2026-01-09,0
+LD-0124,Atlas Freight Technologies,Professional Services,"Hyderabad, India",109,31.50,10,14,5,2,0,low,0,25,0,2025-07-14,0
+LD-0125,Ironclad Robotics Technologies,Healthcare,"Dubai, UAE",2206,312.80,14,15,2,1,1,enterprise,1,32,0,2025-09-05,0
+LD-0126,Keystone Energy Group,Manufacturing,"Jaipur, India",595,95.15,18,18,8,7,0,high,1,96,0,2026-03-31,1
+LD-0127,Brightwell Cloud Holdings,Logistics,"Bengaluru, India",1111,441.40,7,3,3,4,0,enterprise,0,90,0,2025-07-14,0
+LD-0128,Lumen Agri LLP,Healthcare,"Mumbai, India",5730,2128.91,19,4,0,2,0,enterprise,0,58,0,2026-07-12,0
+LD-0129,Helix Infra International,Education,"Ahmedabad, India",75,27.75,18,3,1,2,1,medium,1,6,0,2025-04-08,0
+LD-0130,Forge Energy Technologies,Manufacturing,"Mumbai, India",77,13.73,25,18,11,2,0,high,1,41,0,2026-05-07,1
+LD-0131,Atlas Software International,Telecom,"Pune, India",121,21.35,11,7,4,1,0,medium,1,94,0,2025-11-28,0
+LD-0132,Cinder Diagnostics International,Logistics,"Kolkata, India",2107,176.68,41,11,5,3,1,high,0,48,0,2025-05-31,0
+LD-0133,Cedar Cloud LLP,Logistics,"Hyderabad, India",1068,301.40,11,16,6,2,0,high,1,81,1,2025-11-02,1
+LD-0134,Nova Foods Holdings,Telecom,"Ahmedabad, India",267,43.04,10,7,1,0,0,high,0,45,0,2026-02-14,0
+LD-0135,Meridian Chemicals Works,Telecom,"Hyderabad, India",129,31.06,15,8,1,1,0,medium,0,123,0,2026-01-23,0
+LD-0136,Ridge Insurance Technologies,FinTech,Singapore,59,24.08,18,10,7,2,0,low,0,99,0,2025-09-12,0
+LD-0137,Quanta Logistics Industries,Professional Services,"Delhi NCR, India",409,51.83,20,2,2,2,0,high,1,0,0,2025-06-15,1
+LD-0138,Kite Insurance Holdings,Telecom,"Mumbai, India",131,23.59,24,2,1,3,1,medium,0,3,0,2025-08-06,1
+LD-0139,Helix Insurance Labs,FinTech,"Mumbai, India",405,31.07,9,9,9,6,0,medium,1,61,0,2025-05-03,1
+LD-0140,Oakridge Foods Labs,Logistics,"Bengaluru, India",46,7.22,60,6,4,3,0,medium,1,38,0,2025-10-19,1
+LD-0141,Ironclad Energy Technologies,Retail,"Chennai, India",7111,841.45,17,10,8,6,0,enterprise,1,5,0,2026-02-08,0
+LD-0142,Forge Software Technologies,Education,Singapore,1045,274.00,11,12,6,1,0,high,0,2,0,2026-09-15,0
+LD-0143,Marigold Chemicals Solutions,Healthcare,"Hyderabad, India",303,98.19,11,8,3,4,0,enterprise,0,53,0,2026-06-27,0
+LD-0144,Zenith Health Labs,Logistics,"Bengaluru, India",1445,153.01,40,10,3,0,0,high,0,34,0,2025-08-02,0
+LD-0145,Pulse Diagnostics Solutions,Logistics,"Jaipur, India",341,93.99,13,15,9,2,0,high,1,100,0,2025-07-27,1
+LD-0146,Nimbus Health Ltd,Professional Services,"Bengaluru, India",5873,1875.67,27,18,3,1,1,enterprise,0,17,0,2026-02-23,0
+LD-0147,Ember Diagnostics Group,Telecom,"Pune, India",1221,387.08,5,2,2,0,0,enterprise,1,35,0,2025-09-12,0
+LD-0148,Falcon Freight Solutions,Logistics,"Hyderabad, India",3187,1606.37,16,10,3,2,0,enterprise,0,110,0,2026-04-15,0
+LD-0149,Orbit Mobility International,Telecom,"Kolkata, India",382,45.57,37,18,12,3,0,high,0,112,1,2026-02-27,0
+LD-0150,Cobalt Media Pvt Ltd,Healthcare,Singapore,16,1.75,14,17,4,0,0,medium,0,71,0,2026-02-27,0
+LD-0151,Falcon Health Holdings,Logistics,"Hyderabad, India",130,17.33,18,18,9,3,1,medium,1,106,0,2025-05-17,0
+LD-0152,Copper Software Industries,Manufacturing,"Kolkata, India",98,23.59,26,18,10,3,1,high,0,15,0,2026-04-18,0
+LD-0153,Redwood Software Works,FinTech,"Kolkata, India",1818,274.87,40,8,5,5,1,high,0,37,0,2025-11-10,1
+LD-0154,Nova Health Pvt Ltd,Energy,"Ahmedabad, India",256,81.82,11,17,8,2,0,high,0,43,0,2025-12-01,1
+LD-0155,Ember Foods Holdings,Logistics,"Hyderabad, India",712,104.77,8,6,1,0,0,high,1,28,0,2025-11-23,0
+LD-0156,Forge Steel Works,Energy,"Delhi NCR, India",2290,227.98,15,10,5,3,0,enterprise,0,27,0,2025-07-02,0
+LD-0157,Aurora Steel Group,Telecom,"Hyderabad, India",290,44.49,16,12,5,1,1,high,1,61,0,2026-07-09,1
+LD-0158,Lotus Health Technologies,Manufacturing,"Jaipur, India",35,6.01,6,9,5,0,1,medium,1,48,0,2025-10-24,1
+LD-0159,Pulse Textiles Works,Healthcare,"Jaipur, India",80,10.83,34,7,4,0,1,low,0,12,0,2025-08-27,0
+LD-0160,Aurora Insurance Industries,Education,"Jaipur, India",40,7.24,3,6,0,0,1,low,0,76,0,2025-10-29,0
+LD-0161,Ridge Cloud Systems,Energy,Singapore,8299,1804.81,31,10,4,2,1,enterprise,1,57,0,2025-09-02,0
+LD-0162,Summit Insurance Solutions,Manufacturing,"Delhi NCR, India",43,32.11,12,16,10,3,0,high,0,87,0,2025-10-09,0
+LD-0163,Lumen Security Labs,Retail,"Ahmedabad, India",341,27.29,36,12,9,3,1,high,1,17,0,2026-05-31,1
+LD-0164,Horizon Security Group,SaaS,"Ahmedabad, India",441,49.24,12,16,2,1,0,enterprise,0,22,0,2025-12-21,0
+LD-0165,Harbor Cloud Labs,Manufacturing,"Chennai, India",1429,108.46,28,6,2,0,1,enterprise,0,23,1,2026-03-15,0
+LD-0166,Zenith Cloud Pvt Ltd,Retail,"Chennai, India",88,9.43,35,14,9,2,0,low,0,19,1,2026-03-04,0
+LD-0167,Silverline Steel International,Energy,Singapore,18,7.23,4,3,1,1,0,low,1,8,0,2025-11-25,0
+LD-0168,Willow Diagnostics Industries,Telecom,"Hyderabad, India",91,30.71,26,13,5,0,1,medium,0,99,0,2025-12-25,0
+LD-0169,Falcon Energy Ltd,Logistics,"Ahmedabad, India",11546,1699.35,30,3,3,0,0,enterprise,1,24,0,2025-09-30,0
+LD-0170,Copper Mobility Works,Professional Services,Singapore,141,10.76,6,12,2,2,0,medium,1,25,0,2025-11-19,0
+LD-0171,Ridge Motors Pvt Ltd,FinTech,"Ahmedabad, India",1532,437.09,12,16,8,0,0,enterprise,1,50,1,2025-04-01,0
+LD-0172,Nimbus Biosciences Solutions,Retail,"Delhi NCR, India",2768,1278.24,21,11,0,0,1,enterprise,0,40,0,2026-06-22,1
+LD-0173,Willow Robotics Solutions,Energy,"Jaipur, India",61,16.48,13,4,3,5,1,medium,1,58,0,2025-05-23,0
+LD-0174,Ironclad Foods Industries,Education,"Bengaluru, India",1324,153.50,14,2,0,1,0,enterprise,1,122,0,2025-11-28,0
+LD-0175,Northstar Mobility Technologies,Energy,"Bengaluru, India",398,98.48,8,9,5,1,1,high,0,7,0,2026-09-06,0
+LD-0176,Bluepeak Cloud Works,Education,"Delhi NCR, India",393,71.96,19,3,1,2,1,enterprise,1,109,0,2025-06-12,0
+LD-0177,Silverline Biosciences Industries,Professional Services,"Bengaluru, India",1434,98.18,11,6,3,1,1,enterprise,1,64,0,2025-05-14,0
+LD-0178,Brightwell Robotics Technologies,Telecom,"Bengaluru, India",111,25.08,16,11,7,2,1,low,0,10,1,2026-03-22,1
+LD-0179,Oakridge Steel International,Education,Singapore,1644,175.89,22,8,5,3,0,high,0,46,0,2026-08-05,0
+LD-0180,Vanguard Freight Pvt Ltd,Professional Services,"Dubai, UAE",212,116.88,24,9,2,0,1,medium,0,72,0,2025-12-12,0
+LD-0181,Pulse Agri Solutions,Education,"Mumbai, India",490,48.06,9,2,1,5,0,high,0,60,0,2026-02-27,0
+LD-0182,Ridge Analytics Industries,Retail,"Pune, India",69,19.03,15,14,12,1,0,medium,1,13,0,2026-05-21,1
+LD-0183,Ember Freight Systems,Retail,Singapore,560,112.82,22,2,2,5,0,enterprise,1,29,0,2025-06-13,1
+LD-0184,Nova Analytics Pvt Ltd,Manufacturing,"Chennai, India",200,61.09,19,17,6,1,1,high,0,78,0,2025-11-16,0
+LD-0185,Granite Cloud International,Manufacturing,"Dubai, UAE",6452,431.72,11,2,0,1,0,enterprise,1,24,0,2026-03-12,0
+LD-0186,Vanguard Retail Pvt Ltd,FinTech,"Delhi NCR, India",46,27.24,12,16,8,0,0,low,0,26,1,2025-06-26,1
+LD-0187,Cobalt Chemicals Labs,Healthcare,"Jaipur, India",7908,1989.82,15,15,5,4,0,high,0,9,0,2026-04-26,1
+LD-0188,Saffron Infra Systems,Professional Services,"Bengaluru, India",1714,408.39,24,4,4,3,1,high,0,22,0,2025-06-03,1
+LD-0189,Lotus Textiles Pvt Ltd,Professional Services,"Dubai, UAE",662,101.92,6,2,0,1,0,high,0,39,0,2025-06-26,0
+LD-0190,Keystone Software Works,SaaS,"Dubai, UAE",331,54.72,23,11,4,4,0,high,1,8,0,2026-07-29,0
+LD-0191,Redwood Security Pvt Ltd,SaaS,"Pune, India",107,13.98,12,15,9,3,1,low,0,6,0,2026-03-09,0
+LD-0192,Cedar Foods Ltd,Education,"Delhi NCR, India",2582,833.97,20,9,7,4,1,enterprise,1,23,0,2026-03-19,1
+LD-0193,Zenith Chemicals Pvt Ltd,SaaS,"Hyderabad, India",140,13.30,3,14,7,3,0,medium,0,86,0,2025-09-28,0
+LD-0194,Pulse Foods Works,Retail,Singapore,76,15.61,17,3,2,4,1,high,1,77,0,2026-03-28,1
+LD-0195,Ember Health Systems,Manufacturing,Singapore,54,8.61,14,5,1,1,0,medium,0,67,0,2025-07-10,1
+LD-0196,Harbor Steel Solutions,SaaS,"Hyderabad, India",40,6.98,19,2,2,6,1,medium,1,58,0,2025-09-22,1
+LD-0197,Forge Retail Works,Telecom,"Pune, India",2286,442.44,24,2,0,2,0,high,0,103,0,2025-09-13,0
+LD-0198,Oakridge Security Pvt Ltd,Logistics,"Dubai, UAE",44,23.01,11,7,2,0,0,medium,0,41,0,2025-07-24,1
+LD-0199,Lotus Robotics Works,Energy,"Ahmedabad, India",555,95.66,3,15,7,0,0,high,0,74,0,2025-09-19,0
+LD-0200,Horizon Robotics Solutions,FinTech,"Dubai, UAE",286,52.59,11,2,0,6,1,enterprise,0,40,0,2026-01-15,1
+LD-0201,Kite Security Ltd,Retail,"Jaipur, India",506,26.72,21,4,3,4,0,high,0,2,0,2025-08-27,0
+LD-0202,Northstar Chemicals Holdings,SaaS,"Ahmedabad, India",2350,254.23,10,13,2,0,0,enterprise,1,68,0,2025-09-29,0
+LD-0203,Cedar Chemicals Works,Telecom,Singapore,166,85.98,9,9,4,5,0,medium,0,136,0,2026-03-08,0
+LD-0204,Vanguard Mobility Labs,SaaS,"Mumbai, India",541,59.08,11,14,2,6,0,high,1,3,0,2025-12-11,0
+LD-0205,Cinder Textiles Works,Education,"Delhi NCR, India",48,9.39,14,4,1,0,0,high,1,40,0,2026-02-28,1
+LD-0206,Nimbus Motors Industries,Professional Services,"Pune, India",31,2.39,4,16,8,2,1,low,0,3,0,2025-08-05,0
+LD-0207,Aether Cloud Solutions,Professional Services,"Pune, India",7648,1012.08,6,14,8,3,0,enterprise,0,43,0,2026-07-01,0
+LD-0208,Nimbus Freight International,Healthcare,"Dubai, UAE",175,38.38,12,5,2,2,0,high,0,6,0,2026-06-30,1
+LD-0209,Kite Freight Works,Education,"Kolkata, India",121,11.61,10,17,1,1,0,medium,0,19,0,2025-04-30,0
+LD-0210,Cobalt Robotics Systems,SaaS,"Jaipur, India",17,1.41,5,12,2,1,0,medium,0,88,0,2025-06-03,0
+LD-0211,Meridian Analytics Pvt Ltd,Professional Services,"Jaipur, India",298,99.42,46,3,1,5,1,enterprise,0,34,0,2025-06-10,0
+LD-0212,Helix Analytics Pvt Ltd,Telecom,"Bengaluru, India",385,116.43,6,4,3,2,0,high,0,109,0,2025-04-30,0
+LD-0213,Saffron Security Group,Education,"Ahmedabad, India",428,39.24,26,6,3,4,0,high,1,27,0,2025-08-20,0
+LD-0214,Cinder Pharma International,Logistics,"Ahmedabad, India",236,51.56,30,13,8,7,0,high,1,101,0,2025-08-22,0
+LD-0215,Vertex Agri Ltd,Retail,"Pune, India",323,93.63,5,14,3,1,0,enterprise,0,3,0,2025-10-22,0
+LD-0216,Falcon Media Holdings,Telecom,"Pune, India",413,103.31,26,17,9,0,0,medium,0,113,0,2025-12-19,1
+LD-0217,Silverline Textiles Industries,Logistics,"Jaipur, India",30,2.08,23,18,13,2,0,low,0,1,0,2026-03-28,1
+LD-0218,Lumen Retail Works,Manufacturing,"Chennai, India",116,18.24,30,11,3,0,0,medium,0,37,0,2026-06-08,0
+LD-0219,Saffron Robotics Ltd,Healthcare,"Hyderabad, India",435,95.12,7,18,3,1,0,high,0,63,0,2025-05-28,0
+LD-0220,Harbor Infra Group,Telecom,"Mumbai, India",181,60.83,6,10,4,1,0,medium,1,105,0,2026-03-30,0
+LD-0221,Pinnacle Diagnostics Technologies,Healthcare,"Mumbai, India",383,61.33,8,3,1,0,1,high,0,77,0,2025-09-19,0
+LD-0222,Cinder Biosciences LLP,Education,"Pune, India",530,64.13,5,12,4,0,0,medium,0,2,0,2025-04-29,0
+LD-0223,Vanguard Infra Group,SaaS,"Jaipur, India",517,93.88,12,16,5,2,1,medium,0,76,0,2025-06-28,0
+LD-0224,Orbit Software Solutions,Manufacturing,Singapore,389,74.27,12,8,0,5,0,high,0,62,0,2026-03-22,0
+LD-0225,Vertex Logistics Industries,Telecom,"Hyderabad, India",934,433.47,26,4,3,6,1,enterprise,1,12,0,2025-04-03,1
+LD-0226,Marigold Biosciences International,Logistics,"Hyderabad, India",122,10.38,10,16,10,3,1,low,0,54,0,2026-04-21,0
+LD-0227,Keystone Biosciences LLP,Telecom,"Hyderabad, India",2191,277.56,28,4,1,0,1,high,0,77,0,2026-05-01,1
+LD-0228,Atlas Insurance Solutions,Telecom,Singapore,1040,347.64,12,17,8,0,1,enterprise,1,20,0,2025-11-20,1
+LD-0229,Redwood Freight Systems,Retail,Singapore,124,33.41,8,7,3,0,0,low,0,33,0,2026-02-11,0
+LD-0230,Horizon Mobility Ltd,Manufacturing,"Dubai, UAE",95,30.46,5,6,1,1,0,high,0,75,0,2025-10-02,1
+LD-0231,Saffron Steel Pvt Ltd,SaaS,"Chennai, India",29,5.87,7,16,8,1,0,low,0,39,0,2026-04-30,0
+LD-0232,Cobalt Textiles Works,Manufacturing,"Mumbai, India",9701,2055.64,6,4,0,0,0,enterprise,0,41,0,2025-07-20,1
+LD-0233,Brightwell Biosciences Group,FinTech,"Kolkata, India",24,5.02,23,10,5,3,0,low,0,65,0,2026-03-25,0
+LD-0234,Summit Foods Works,Healthcare,"Bengaluru, India",300,34.70,13,17,6,0,0,enterprise,0,99,0,2025-04-20,0
+LD-0235,Horizon Cloud Industries,Professional Services,"Jaipur, India",199,105.71,21,4,2,4,0,enterprise,1,22,0,2026-08-07,0
+LD-0236,Granite Motors Solutions,Telecom,"Pune, India",9038,2004.20,6,16,4,0,0,enterprise,0,60,0,2025-11-03,0
+LD-0237,Pulse Health LLP,Energy,Singapore,133,27.81,19,10,6,4,1,medium,0,10,0,2025-08-20,0
+LD-0238,Granite Logistics Technologies,Retail,"Jaipur, India",46,31.66,25,14,11,5,0,high,0,88,0,2025-05-16,0
+LD-0239,Nova Robotics Solutions,Healthcare,"Hyderabad, India",283,62.54,21,2,1,1,0,medium,0,57,0,2025-07-04,0
+LD-0240,Atlas Agri Industries,Healthcare,"Pune, India",29,6.41,15,5,1,5,0,low,0,49,0,2026-06-30,0
+LD-0241,Vanguard Retail Solutions,Logistics,"Dubai, UAE",524,25.27,11,15,2,3,0,high,1,22,1,2025-09-15,1
+LD-0242,Saffron Chemicals Technologies,Telecom,"Pune, India",149,25.94,10,14,4,3,0,medium,1,23,1,2026-08-03,0
+LD-0243,Ironclad Health Ltd,Healthcare,"Ahmedabad, India",1857,246.57,2,10,2,1,0,enterprise,0,61,0,2026-01-07,0
+LD-0244,Summit Retail Solutions,Manufacturing,"Bengaluru, India",328,46.75,26,7,4,3,1,medium,1,48,1,2026-06-24,1
+LD-0245,Vanguard Analytics International,Retail,"Kolkata, India",415,85.74,1,2,1,2,1,enterprise,1,18,0,2026-08-20,0
+LD-0246,Meridian Payments LLP,Logistics,"Pune, India",368,32.23,11,17,3,0,0,high,0,53,0,2026-03-21,0
+LD-0247,Summit Energy International,Manufacturing,"Kolkata, India",829,140.38,53,11,4,2,0,high,0,14,0,2025-08-14,0
+LD-0248,Bluepeak Retail Ltd,Logistics,"Delhi NCR, India",3184,821.62,13,9,7,4,1,enterprise,0,0,0,2026-07-09,0
+LD-0249,Keystone Media LLP,Energy,"Jaipur, India",47,29.95,13,4,0,0,0,low,0,49,0,2026-05-31,0
+LD-0250,Aurora Mobility Labs,Telecom,"Jaipur, India",447,65.43,16,3,1,4,1,high,0,42,0,2025-06-21,1
+LD-0251,Vanguard Security Pvt Ltd,SaaS,"Delhi NCR, India",11622,1550.09,12,5,4,1,0,enterprise,0,7,1,2026-07-30,0
+LD-0252,Cobalt Robotics Solutions,Manufacturing,"Mumbai, India",96,17.00,6,17,10,2,0,low,0,26,0,2025-10-06,0
+LD-0253,Forge Robotics International,Manufacturing,"Hyderabad, India",25,7.59,10,4,1,2,0,medium,1,88,0,2025-04-06,0
+LD-0254,Quanta Health Group,Energy,Singapore,6906,1778.99,17,8,4,3,0,enterprise,0,9,0,2026-05-13,0
+LD-0255,Lumen Energy Technologies,Healthcare,"Bengaluru, India",344,27.22,10,6,3,3,1,high,1,45,0,2025-05-04,1
+LD-0256,Cobalt Infra International,Retail,"Chennai, India",39,4.09,25,11,8,1,0,low,0,39,1,2025-08-15,0
+LD-0257,Saffron Robotics Solutions,Retail,"Kolkata, India",1254,246.64,1,6,2,0,0,enterprise,0,27,0,2026-01-20,0
+LD-0258,Willow Infra Works,FinTech,"Kolkata, India",484,114.81,13,16,11,8,1,high,0,26,1,2026-07-12,0
+LD-0259,Ironclad Energy Systems,Education,"Chennai, India",42,6.13,38,4,1,4,0,medium,0,14,0,2026-01-31,0
+LD-0260,Ironclad Logistics Works,Logistics,"Kolkata, India",10933,2062.54,6,4,2,1,0,enterprise,0,5,1,2025-11-16,1
+LD-0261,Ironclad Health International,Education,"Delhi NCR, India",9634,422.00,11,10,4,2,0,enterprise,1,90,0,2025-12-24,1
+LD-0262,Cinder Mobility International,Education,Singapore,321,110.72,2,11,4,0,0,medium,0,49,0,2026-05-08,0
+LD-0263,Summit Mobility Ltd,Logistics,"Dubai, UAE",193,89.85,33,7,2,1,0,enterprise,1,76,0,2026-04-04,0
+LD-0264,Ridge Energy International,SaaS,"Hyderabad, India",97,14.19,18,8,3,1,1,high,1,23,0,2025-10-21,1
+LD-0265,Oakridge Energy International,Energy,Singapore,540,52.00,13,5,1,5,1,medium,1,77,1,2026-06-05,1
+LD-0266,Brightwell Chemicals LLP,SaaS,"Dubai, UAE",97,19.85,14,17,2,1,0,low,0,29,0,2025-12-05,0
+LD-0267,Quanta Pharma Systems,Manufacturing,"Bengaluru, India",1231,209.17,1,3,0,0,0,high,0,16,0,2026-08-21,0
+LD-0268,Marigold Steel Solutions,Logistics,"Delhi NCR, India",29,7.70,11,16,5,1,0,medium,0,102,0,2025-10-26,0
+LD-0269,Forge Health Systems,Energy,"Kolkata, India",462,93.93,8,5,0,1,0,medium,0,20,1,2025-10-15,0
+LD-0270,Aurora Robotics Labs,SaaS,"Delhi NCR, India",535,119.28,7,8,3,1,0,medium,0,76,0,2025-11-04,0
+LD-0271,Northstar Logistics Solutions,Retail,"Delhi NCR, India",1069,138.70,5,10,6,3,1,enterprise,1,50,1,2026-04-17,0
+LD-0272,Cobalt Steel International,Manufacturing,"Dubai, UAE",861,340.36,9,6,1,3,0,high,0,16,0,2026-01-18,0
+LD-0273,Atlas Textiles Holdings,Education,"Delhi NCR, India",2005,442.18,5,3,1,1,0,high,0,91,0,2026-05-18,0
+LD-0274,Summit Analytics Solutions,Telecom,"Ahmedabad, India",158,72.60,11,15,1,0,0,high,0,115,0,2026-02-21,0
+LD-0275,Saffron Diagnostics International,Telecom,"Bengaluru, India",149,10.90,9,8,1,0,0,low,0,118,0,2025-07-25,0
+LD-0276,Aurora Foods International,Logistics,"Dubai, UAE",146,26.63,24,9,5,2,0,medium,1,17,0,2025-12-31,1
+LD-0277,Lumen Energy Holdings,SaaS,"Jaipur, India",100,28.57,24,17,8,3,0,medium,1,63,1,2026-01-25,1
+LD-0278,Pulse Steel Solutions,Healthcare,"Ahmedabad, India",568,57.46,16,13,4,1,0,high,0,110,0,2026-01-27,0
+LD-0279,Silverline Retail Systems,Education,"Chennai, India",1063,127.53,18,17,6,6,0,enterprise,1,2,0,2026-08-21,0
+LD-0280,Kite Motors LLP,Logistics,"Chennai, India",446,65.85,20,2,1,5,0,high,0,29,0,2026-06-19,0
+LD-0281,Lotus Pharma Technologies,Healthcare,"Jaipur, India",57,7.91,20,8,4,3,1,low,0,26,0,2025-09-05,0
+LD-0282,Ridge Agri Labs,FinTech,"Delhi NCR, India",2206,178.61,18,8,4,4,1,high,0,7,0,2026-01-29,0
+LD-0283,Aether Textiles Solutions,Education,"Pune, India",197,111.20,12,14,5,0,0,high,0,62,0,2025-08-13,0
+LD-0284,Summit Security Systems,Healthcare,Singapore,285,37.45,23,7,2,3,0,medium,0,71,0,2025-12-16,0
+LD-0285,Granite Foods LLP,Healthcare,"Mumbai, India",520,70.48,5,3,1,0,0,high,0,115,0,2025-06-28,0
+LD-0286,Marigold Energy LLP,Healthcare,"Mumbai, India",519,69.99,7,17,11,5,1,high,1,3,0,2025-05-15,0
+LD-0287,Northstar Retail Solutions,Education,"Chennai, India",13,1.88,6,15,4,1,0,low,0,27,0,2025-04-25,0
+LD-0288,Bluepeak Insurance Industries,Professional Services,"Kolkata, India",508,90.83,19,14,7,1,0,medium,0,95,0,2026-06-17,0
+LD-0289,Nova Chemicals Systems,FinTech,"Mumbai, India",444,67.54,9,15,3,3,0,high,1,16,0,2025-08-11,0
+LD-0290,Ironclad Motors Ltd,Manufacturing,"Pune, India",61,21.34,21,9,2,2,0,medium,1,128,0,2025-12-09,0
+LD-0291,Granite Logistics Holdings,Retail,"Bengaluru, India",590,49.56,10,10,4,3,0,high,0,30,0,2025-11-27,0
+LD-0292,Granite Software Pvt Ltd,FinTech,"Kolkata, India",217,30.81,42,17,13,1,1,medium,0,34,0,2026-06-09,0
+LD-0293,Zenith Robotics LLP,Energy,"Pune, India",83,22.89,31,15,8,1,1,medium,0,114,1,2026-01-22,0
+LD-0294,Northstar Pharma Systems,Energy,"Kolkata, India",409,95.44,19,2,1,4,0,high,1,57,0,2025-06-08,0
+LD-0295,Aurora Energy Systems,Logistics,"Ahmedabad, India",22,4.66,12,7,3,5,1,medium,1,110,0,2026-03-25,1
+LD-0296,Orbit Steel Works,Professional Services,"Pune, India",376,31.43,29,16,10,6,1,high,1,19,0,2026-04-20,1
+LD-0297,Pinnacle Robotics Holdings,Retail,"Ahmedabad, India",2479,367.41,19,6,2,0,0,high,0,126,0,2025-05-29,0
+LD-0298,Willow Insurance Ltd,Manufacturing,"Bengaluru, India",3320,1064.69,5,16,3,4,0,enterprise,0,10,1,2026-03-04,1
+LD-0299,Cobalt Analytics Solutions,Telecom,"Chennai, India",363,101.70,6,4,3,0,1,high,1,139,0,2025-05-14,1
+LD-0300,Ironclad Foods LLP,Retail,"Pune, India",104,33.42,15,7,7,7,0,medium,0,21,0,2026-02-11,1
+LD-0301,Ironclad Media LLP,Telecom,"Delhi NCR, India",320,26.12,8,18,3,0,0,high,0,71,0,2025-10-07,0
+LD-0302,Lotus Biosciences Technologies,FinTech,"Bengaluru, India",210,31.78,4,12,0,0,1,enterprise,0,48,0,2026-02-11,1
+LD-0303,Forge Security Group,Manufacturing,"Jaipur, India",150,10.55,4,5,2,1,0,high,0,14,0,2026-05-23,0
+LD-0304,Vanguard Retail Technologies,Healthcare,Singapore,58,30.28,6,18,9,4,1,medium,1,27,0,2026-06-20,1
+LD-0305,Cobalt Cloud Labs,Manufacturing,"Mumbai, India",2183,400.27,4,16,4,4,1,enterprise,1,62,0,2025-10-15,1
+LD-0306,Oakridge Mobility Pvt Ltd,Education,"Dubai, UAE",151,113.86,4,7,2,1,0,high,0,125,0,2025-09-04,0
+LD-0307,Copper Software Group,Logistics,"Mumbai, India",3865,1285.47,43,14,10,3,0,enterprise,1,28,0,2026-06-20,1
+LD-0308,Lotus Energy LLP,Education,"Delhi NCR, India",31,6.74,19,18,4,0,0,low,0,78,0,2025-05-10,0
+LD-0309,Granite Cloud LLP,Telecom,Singapore,440,109.66,13,15,10,3,0,medium,0,26,0,2025-12-07,0
+LD-0310,Pinnacle Software Technologies,Energy,"Mumbai, India",93,19.40,12,12,5,2,1,medium,0,116,1,2025-11-04,1
+LD-0311,Saffron Infra Ltd,Healthcare,"Kolkata, India",967,187.40,11,9,3,1,0,enterprise,0,54,0,2025-05-11,0
+LD-0312,Granite Software Group,SaaS,"Mumbai, India",519,62.09,12,13,9,4,1,high,1,25,0,2025-06-28,0
+LD-0313,Vanguard Media Group,FinTech,"Hyderabad, India",70,13.87,14,14,3,1,0,medium,0,96,0,2025-08-09,1
+LD-0314,Atlas Steel Holdings,Healthcare,"Dubai, UAE",7474,1351.19,12,15,9,5,0,enterprise,0,68,0,2025-11-15,0
+LD-0315,Quanta Biosciences Technologies,Logistics,"Delhi NCR, India",435,55.49,15,11,5,3,0,high,1,24,0,2025-08-18,0
+LD-0316,Kite Freight Pvt Ltd,FinTech,"Mumbai, India",147,28.89,9,16,7,0,0,medium,1,67,0,2025-11-12,0
+LD-0317,Harbor Logistics Works,Education,"Delhi NCR, India",56,18.91,13,12,5,5,0,medium,1,74,1,2026-01-31,0
+LD-0318,Meridian Energy Technologies,Telecom,"Kolkata, India",119,23.04,5,12,4,1,1,medium,0,60,0,2025-04-17,0
+LD-0319,Keystone Mobility Systems,FinTech,"Dubai, UAE",2423,266.50,18,6,3,3,0,enterprise,0,98,0,2026-01-12,0
+LD-0320,Cinder Freight Ltd,Telecom,"Dubai, UAE",83,29.52,29,17,7,0,1,medium,1,83,0,2025-04-12,0
+LD-0321,Harbor Analytics Labs,Logistics,"Chennai, India",59,22.25,18,13,6,1,1,medium,0,12,0,2025-10-29,1
+LD-0322,Cedar Insurance LLP,Education,Singapore,2353,270.82,7,6,2,5,0,high,0,68,0,2025-10-27,0
+LD-0323,Aether Health Industries,Education,"Pune, India",137,30.41,19,16,13,1,0,medium,0,5,0,2026-03-18,0
+LD-0324,Redwood Foods Labs,Telecom,"Hyderabad, India",1877,449.70,6,11,5,1,0,enterprise,0,100,0,2025-10-23,0
+LD-0325,Lotus Agri LLP,FinTech,"Chennai, India",284,91.04,21,2,1,2,0,enterprise,0,62,0,2026-01-22,0
+LD-0326,Harbor Retail Pvt Ltd,Logistics,"Jaipur, India",251,27.02,34,5,0,2,1,enterprise,0,35,0,2026-01-02,0
+LD-0327,Forge Diagnostics LLP,SaaS,"Kolkata, India",575,48.85,39,13,9,8,0,medium,0,27,1,2025-11-11,1
+LD-0328,Bluepeak Pharma Holdings,Retail,"Ahmedabad, India",88,34.94,21,17,11,0,0,low,0,21,0,2026-07-09,1
+LD-0329,Forge Robotics Holdings,Energy,"Kolkata, India",33,4.03,6,3,2,2,0,low,1,28,0,2026-07-23,1
+LD-0330,Orbit Payments Group,Manufacturing,"Kolkata, India",143,22.33,34,16,13,2,0,low,0,33,1,2026-05-25,0
+LD-0331,Lotus Security Group,Education,"Dubai, UAE",2449,137.43,6,6,3,3,0,high,0,30,0,2026-05-07,0
+LD-0332,Ember Freight Industries,Education,"Jaipur, India",484,69.23,16,5,4,2,0,high,0,14,0,2025-12-19,0
+LD-0333,Marigold Media Labs,Healthcare,"Hyderabad, India",10696,1322.21,12,9,5,2,0,enterprise,0,63,0,2026-04-07,0
+LD-0334,Brightwell Steel Systems,Professional Services,Singapore,380,114.73,12,18,14,3,1,medium,0,8,1,2026-09-08,1
+LD-0335,Brightwell Health Industries,Manufacturing,"Jaipur, India",152,27.20,41,6,3,4,0,enterprise,0,6,0,2025-10-05,0
+LD-0336,Oakridge Agri LLP,Manufacturing,"Chennai, India",40,2.80,14,9,5,2,0,low,0,80,0,2025-04-24,0
+LD-0337,Summit Energy LLP,Healthcare,"Ahmedabad, India",343,114.63,9,10,4,2,0,high,0,27,0,2025-11-02,0
+LD-0338,Forge Textiles Solutions,Logistics,Singapore,82,32.24,22,8,3,0,1,medium,1,41,0,2025-09-21,0
+LD-0339,Orbit Software International,Logistics,"Hyderabad, India",48,13.67,3,9,3,1,0,medium,0,17,0,2025-06-21,0
+LD-0340,Nova Freight Group,Healthcare,"Ahmedabad, India",27,5.52,13,14,10,2,1,medium,1,43,0,2026-06-05,0
+LD-0341,Falcon Pharma Works,Retail,"Ahmedabad, India",1320,425.48,11,16,8,1,0,enterprise,0,79,0,2026-03-18,0
+LD-0342,Ironclad Insurance Systems,Retail,"Jaipur, India",84,28.93,14,13,6,3,1,medium,1,28,0,2025-09-12,0
+LD-0343,Forge Steel LLP,Telecom,"Jaipur, India",162,119.34,27,3,2,1,1,high,0,85,0,2025-12-04,1
+LD-0344,Willow Logistics Pvt Ltd,Energy,"Bengaluru, India",479,107.87,6,5,0,0,1,high,1,27,0,2025-12-21,1
+LD-0345,Pinnacle Chemicals Labs,Energy,"Chennai, India",815,408.47,22,3,1,1,0,enterprise,0,115,0,2026-04-19,0
+LD-0346,Vanguard Mobility International,SaaS,"Delhi NCR, India",152,69.81,14,9,4,1,0,high,0,61,0,2025-05-05,1
+LD-0347,Harbor Freight Systems,Manufacturing,"Ahmedabad, India",86,19.50,5,10,5,5,0,high,1,50,0,2025-08-17,0
+LD-0348,Silverline Robotics International,Retail,"Jaipur, India",4828,515.47,7,11,4,1,0,high,0,3,0,2025-11-24,0
+LD-0349,Northstar Steel International,Logistics,"Mumbai, India",8,3.08,7,4,1,1,1,low,0,28,0,2026-05-23,0
+LD-0350,Zenith Payments Systems,Energy,"Jaipur, India",60,20.23,24,5,3,1,1,high,1,10,1,2025-08-25,1
+LD-0351,Bluepeak Payments Works,Manufacturing,"Mumbai, India",541,88.79,7,2,1,1,0,high,0,15,0,2025-09-04,1
+LD-0352,Cinder Robotics Systems,Education,"Dubai, UAE",74,27.89,15,8,4,1,0,medium,0,37,0,2026-04-04,0
+LD-0353,Helix Analytics Industries,Education,"Dubai, UAE",34,3.89,15,8,2,2,0,low,1,88,0,2025-10-24,0
+LD-0354,Aether Foods Group,Energy,"Jaipur, India",6330,676.28,29,10,5,3,0,enterprise,0,31,0,2026-01-22,0
+LD-0355,Vanguard Payments Group,Professional Services,"Ahmedabad, India",149,8.23,3,18,7,0,0,medium,1,39,0,2026-06-15,1
+LD-0356,Cinder Freight Industries,SaaS,"Hyderabad, India",1785,92.83,41,2,1,1,1,enterprise,0,101,0,2025-10-24,0
+LD-0357,Quanta Diagnostics Technologies,Professional Services,"Chennai, India",66,12.05,16,10,7,1,0,medium,0,48,0,2025-09-22,0
+LD-0358,Saffron Foods Solutions,FinTech,Singapore,231,119.17,11,5,0,6,0,high,0,74,0,2025-08-13,0
+LD-0359,Oakridge Agri Solutions,Healthcare,"Hyderabad, India",151,73.04,23,15,5,1,1,high,1,84,0,2026-03-15,1
+LD-0360,Harbor Payments Technologies,Logistics,Singapore,1305,397.26,15,12,1,0,0,high,0,101,0,2025-04-22,0
+LD-0361,Ironclad Textiles Ltd,Healthcare,"Ahmedabad, India",2216,187.01,9,16,8,2,0,high,0,23,0,2026-05-20,0
+LD-0362,Lotus Cloud Industries,Healthcare,"Bengaluru, India",863,429.90,14,18,11,1,1,enterprise,1,16,1,2026-02-02,1
+LD-0363,Aether Biosciences Technologies,SaaS,"Pune, India",377,71.09,24,6,4,5,0,high,1,119,0,2025-05-13,0
+LD-0364,Orbit Media Labs,Professional Services,"Pune, India",114,11.75,16,15,12,8,0,low,1,8,1,2026-03-20,1
+LD-0365,Nova Diagnostics Pvt Ltd,Manufacturing,"Pune, India",68,31.01,10,14,5,0,0,medium,0,136,0,2026-01-02,0
+LD-0366,Vertex Logistics Systems,Telecom,"Hyderabad, India",129,18.86,12,12,5,2,0,low,0,65,0,2026-05-31,0
+LD-0367,Ridge Security Labs,Manufacturing,"Hyderabad, India",92,9.22,8,17,4,0,0,medium,1,60,0,2025-04-18,0
+LD-0368,Cinder Health Works,Retail,"Pune, India",94,31.93,12,10,2,7,0,medium,1,51,0,2025-10-18,0
+LD-0369,Willow Chemicals Holdings,FinTech,"Jaipur, India",1627,386.61,16,2,1,5,1,enterprise,0,88,1,2025-07-07,1
+LD-0370,Zenith Foods Labs,Energy,"Mumbai, India",311,70.76,10,10,5,2,0,enterprise,1,63,0,2026-03-07,1
+LD-0371,Falcon Robotics Group,Healthcare,"Kolkata, India",589,58.38,36,6,1,0,0,high,1,21,0,2026-07-27,0
+LD-0372,Redwood Motors Works,Healthcare,"Ahmedabad, India",1231,210.43,19,14,6,2,0,enterprise,0,77,0,2026-04-27,0
+LD-0373,Cedar Chemicals Industries,Telecom,"Delhi NCR, India",1526,272.91,9,12,2,1,0,enterprise,0,90,1,2025-07-14,0
+LD-0374,Willow Textiles Works,FinTech,"Kolkata, India",1466,365.40,13,16,6,3,0,enterprise,1,71,0,2025-04-15,0
+LD-0375,Vanguard Diagnostics Group,FinTech,"Mumbai, India",44,11.98,13,9,4,5,0,medium,1,36,0,2025-06-22,0
+LD-0376,Nova Infra LLP,Professional Services,Singapore,112,32.46,9,3,0,2,1,medium,0,85,0,2026-04-30,0
+LD-0377,Ember Security International,Education,"Jaipur, India",2487,350.18,36,12,7,3,0,high,0,76,1,2026-04-13,0
+LD-0378,Granite Chemicals International,Energy,"Mumbai, India",536,114.92,14,12,3,0,0,high,1,8,0,2026-01-10,0
+LD-0379,Copper Media Systems,FinTech,"Mumbai, India",68,15.46,19,10,4,1,0,medium,0,72,0,2026-03-18,0
+LD-0380,Orbit Textiles Industries,Retail,"Dubai, UAE",2043,111.17,16,6,1,0,0,enterprise,0,38,0,2025-12-31,0
+LD-0381,Bluepeak Motors Holdings,Retail,"Delhi NCR, India",2441,273.61,6,16,3,0,0,high,0,91,0,2025-06-03,0
+LD-0382,Kite Payments International,Healthcare,"Mumbai, India",156,61.46,67,15,6,3,1,high,1,32,0,2026-04-15,1
+LD-0383,Falcon Payments Ltd,Retail,"Dubai, UAE",82,11.80,11,4,4,0,0,medium,0,15,0,2026-06-29,0
+LD-0384,Saffron Health Works,SaaS,Singapore,262,53.55,14,12,3,0,0,medium,0,46,0,2026-02-14,0
+LD-0385,Orbit Logistics Systems,Energy,"Delhi NCR, India",24,4.82,11,3,2,3,0,low,1,5,0,2025-07-02,0
+LD-0386,Copper Robotics Labs,Healthcare,"Chennai, India",149,6.20,7,9,3,1,0,low,1,3,0,2026-03-16,0
+LD-0387,Silverline Logistics Technologies,SaaS,"Kolkata, India",415,71.01,6,7,2,3,0,medium,1,100,0,2026-05-10,0
+LD-0388,Vanguard Infra Holdings,Energy,"Pune, India",11632,1928.66,6,7,4,0,0,enterprise,0,39,0,2026-06-25,0
+LD-0389,Silverline Agri Holdings,Professional Services,"Delhi NCR, India",210,112.57,14,3,1,5,0,medium,1,57,0,2026-03-20,0
+LD-0390,Lumen Chemicals Ltd,Telecom,"Kolkata, India",139,10.65,29,13,8,5,1,high,1,20,1,2026-07-06,1
+LD-0391,Redwood Chemicals Solutions,Logistics,"Jaipur, India",35,4.31,7,5,0,1,0,low,0,69,1,2025-10-11,0
+LD-0392,Granite Robotics LLP,FinTech,"Bengaluru, India",33,1.03,21,7,2,3,0,medium,0,101,0,2025-05-12,0
+LD-0393,Saffron Software Holdings,SaaS,"Ahmedabad, India",324,94.27,14,14,8,2,0,high,1,24,0,2026-07-05,1
+LD-0394,Granite Freight Pvt Ltd,Manufacturing,Singapore,35,2.72,14,8,3,2,0,low,0,17,0,2025-08-24,0
+LD-0395,Harbor Infra International,Education,"Delhi NCR, India",371,29.08,17,17,7,3,0,enterprise,0,39,0,2026-02-24,1
+LD-0396,Vanguard Freight Works,Energy,Singapore,93,17.02,16,15,9,0,0,low,0,9,0,2026-07-18,0
+LD-0397,Pulse Media Industries,Education,"Chennai, India",82,14.92,3,10,3,3,0,medium,0,146,0,2025-10-02,0
+LD-0398,Ironclad Retail Ltd,SaaS,"Dubai, UAE",404,50.07,16,2,2,5,0,high,0,96,1,2026-02-01,0
+LD-0399,Cinder Retail International,SaaS,"Delhi NCR, India",262,43.02,25,17,10,1,0,high,0,47,0,2026-02-12,0
+LD-0400,Willow Motors Works,Telecom,Singapore,3570,1133.07,21,10,4,1,0,high,0,82,0,2025-11-16,0
+LD-0401,Helix Energy Ltd,FinTech,"Jaipur, India",1104,166.84,37,6,4,6,1,high,1,41,1,2025-06-26,1
+LD-0402,Pinnacle Analytics Holdings,Energy,"Ahmedabad, India",120,20.60,15,3,0,0,0,medium,0,85,0,2025-10-11,0
+LD-0403,Atlas Robotics Labs,Telecom,"Bengaluru, India",629,393.40,20,13,7,12,0,high,1,2,0,2025-12-05,0
+LD-0404,Willow Media Works,Manufacturing,"Chennai, India",2421,203.40,31,8,4,1,1,high,0,31,0,2026-07-13,0
+LD-0405,Falcon Steel Industries,Professional Services,"Delhi NCR, India",12,2.11,27,7,4,7,1,low,1,9,0,2025-04-04,0
+LD-0406,Marigold Freight Pvt Ltd,FinTech,"Mumbai, India",585,52.56,4,8,1,4,0,high,0,46,0,2025-05-10,0
+LD-0407,Northstar Energy Works,Education,"Pune, India",704,392.19,17,5,5,4,1,high,1,19,0,2026-03-09,0
+LD-0408,Silverline Biosciences Ltd,Manufacturing,"Kolkata, India",218,52.66,4,10,5,2,0,medium,1,67,0,2025-04-27,0
+LD-0409,Meridian Motors Group,Telecom,"Ahmedabad, India",75,10.46,14,3,1,2,1,low,0,101,0,2025-07-04,0
+LD-0410,Keystone Biosciences Holdings,FinTech,Singapore,2282,412.32,8,6,3,2,0,enterprise,0,162,1,2025-10-29,0
+LD-0411,Cinder Steel LLP,Manufacturing,"Dubai, UAE",119,13.28,31,9,1,0,0,low,0,45,0,2026-01-31,0
+LD-0412,Pinnacle Health Holdings,Professional Services,"Ahmedabad, India",11064,1685.02,14,6,1,1,1,enterprise,0,75,0,2025-06-25,1
+LD-0413,Lumen Biosciences LLP,FinTech,"Delhi NCR, India",415,44.93,20,14,7,9,0,high,1,0,0,2025-07-12,0
+LD-0414,Kite Infra Works,Energy,Singapore,447,27.56,7,3,1,1,0,medium,0,24,0,2025-11-13,0
+LD-0415,Cinder Infra International,Professional Services,"Hyderabad, India",311,44.24,14,3,0,0,0,high,0,23,0,2025-07-25,0
+LD-0416,Nova Health Works,Education,"Ahmedabad, India",17,7.71,14,14,4,2,0,low,0,103,0,2025-10-02,1
+LD-0417,Nimbus Biosciences Systems,FinTech,"Chennai, India",16,2.38,20,9,4,1,1,medium,0,13,0,2026-01-20,0
+LD-0418,Aurora Analytics Ltd,Retail,"Chennai, India",2169,151.49,8,3,0,3,0,enterprise,0,51,0,2026-03-10,0
+LD-0419,Horizon Freight International,Retail,"Mumbai, India",4178,1742.20,17,12,6,1,0,enterprise,0,25,0,2025-04-29,0
+LD-0420,Vanguard Biosciences LLP,Professional Services,"Chennai, India",1211,383.19,11,12,7,2,0,high,0,52,1,2025-06-01,0
+LD-0421,Cinder Agri Industries,Manufacturing,"Jaipur, India",31,1.30,29,15,11,3,0,low,0,2,0,2026-04-03,0
+LD-0422,Falcon Infra Works,Healthcare,"Bengaluru, India",4121,771.66,32,14,7,1,0,enterprise,0,54,0,2026-01-13,0
+LD-0423,Marigold Agri International,SaaS,"Bengaluru, India",344,119.05,31,6,2,3,0,high,0,105,0,2025-10-01,0
+LD-0424,Bluepeak Freight Works,Telecom,Singapore,145,17.70,14,4,2,2,1,medium,1,6,0,2025-08-22,1
+LD-0425,Summit Diagnostics LLP,Professional Services,"Ahmedabad, India",231,85.74,16,10,4,2,0,high,1,152,0,2025-05-07,0
+LD-0426,Saffron Retail Holdings,Energy,"Hyderabad, India",87,14.00,25,17,13,2,1,medium,0,70,1,2025-07-07,0
+LD-0427,Cinder Textiles Holdings,Education,"Dubai, UAE",22,3.92,8,2,0,2,0,low,0,13,0,2025-05-30,0
+LD-0428,Copper Insurance Group,Manufacturing,"Bengaluru, India",252,48.22,8,7,6,9,0,high,1,9,0,2026-04-23,0
+LD-0429,Orbit Cloud Solutions,Healthcare,"Chennai, India",12,2.64,16,14,8,5,1,low,1,28,0,2026-02-07,1
+LD-0430,Kite Health LLP,Energy,"Dubai, UAE",147,30.94,12,7,4,2,1,medium,0,48,0,2025-12-23,0
+LD-0431,Horizon Logistics Labs,Professional Services,"Mumbai, India",335,41.85,15,4,3,2,0,high,1,19,1,2025-12-23,0
+LD-0432,Harbor Analytics Industries,Education,"Kolkata, India",1357,168.90,21,11,3,2,0,high,0,105,1,2026-02-24,0
+LD-0433,Marigold Cloud Systems,Logistics,"Hyderabad, India",365,115.34,15,10,4,0,0,high,1,10,0,2026-06-23,0
+LD-0434,Cinder Agri Labs,Manufacturing,"Pune, India",251,90.99,15,8,7,3,0,medium,0,9,0,2026-02-11,1
+LD-0435,Lumen Pharma Technologies,Manufacturing,"Dubai, UAE",245,55.71,5,7,2,0,0,medium,0,59,0,2025-10-03,0
+LD-0436,Cedar Analytics Systems,Retail,"Hyderabad, India",99,8.56,15,8,3,1,0,medium,0,3,1,2026-01-27,0
+LD-0437,Pinnacle Diagnostics Systems,Professional Services,"Ahmedabad, India",128,13.94,8,10,5,3,1,medium,1,88,0,2026-06-05,0
+LD-0438,Kite Pharma International,Logistics,"Kolkata, India",12,7.11,14,8,6,3,1,low,0,24,0,2025-08-01,1
+LD-0439,Bluepeak Health Ltd,Professional Services,"Kolkata, India",58,28.70,21,2,1,2,1,low,0,0,0,2026-05-16,1
+LD-0440,Nova Textiles Ltd,Logistics,"Chennai, India",374,70.26,10,15,5,0,0,high,0,80,1,2025-09-25,0
+LD-0441,Redwood Media Technologies,SaaS,"Chennai, India",50,6.06,6,4,0,0,0,medium,0,17,0,2026-01-20,0
+LD-0442,Copper Mobility LLP,Manufacturing,"Hyderabad, India",490,112.12,7,6,3,1,0,medium,0,46,0,2025-09-05,0
+LD-0443,Harbor Freight Labs,Manufacturing,"Chennai, India",243,49.76,9,5,1,5,0,high,1,83,0,2025-10-16,0
+LD-0444,Cedar Freight Ltd,Logistics,"Dubai, UAE",63,22.13,24,6,6,0,1,medium,0,29,0,2026-04-26,0
+LD-0445,Cobalt Payments Technologies,Professional Services,"Ahmedabad, India",2626,1814.36,3,13,5,0,0,enterprise,0,31,0,2026-04-08,0
+LD-0446,Ironclad Payments Solutions,Telecom,"Pune, India",85,20.43,19,9,4,4,1,high,0,40,0,2025-07-06,0
+LD-0447,Saffron Textiles International,Professional Services,"Bengaluru, India",60,21.07,13,3,1,2,0,high,1,37,0,2025-04-27,1
+LD-0448,Cinder Software Solutions,Logistics,"Chennai, India",413,51.63,17,14,9,0,1,high,0,2,0,2026-05-28,1
+LD-0449,Forge Foods Labs,Healthcare,"Mumbai, India",104,22.33,7,16,7,2,0,medium,0,74,0,2026-04-19,0
+LD-0450,Bluepeak Retail Solutions,Logistics,"Mumbai, India",8385,1616.32,7,2,0,6,0,enterprise,1,57,1,2025-10-26,0
+LD-0451,Lotus Analytics Ltd,Energy,"Bengaluru, India",88,23.95,15,2,2,4,0,medium,1,69,0,2025-08-01,1
+LD-0452,Forge Software Works,Logistics,"Hyderabad, India",224,46.56,24,8,3,1,0,medium,0,10,0,2025-11-12,0
+LD-0453,Pulse Analytics Systems,Manufacturing,"Dubai, UAE",406,65.65,20,7,6,7,1,high,1,3,0,2026-04-09,1
+LD-0454,Nova Foods Ltd,Manufacturing,"Hyderabad, India",38,5.35,6,17,6,0,0,low,0,55,0,2025-05-06,0
+LD-0455,Bluepeak Chemicals Ltd,FinTech,"Chennai, India",1379,310.54,11,10,3,0,0,high,0,76,0,2025-11-28,0
+LD-0456,Silverline Software LLP,Manufacturing,"Delhi NCR, India",6115,2130.14,12,14,4,1,1,enterprise,0,90,0,2025-09-22,0
+LD-0457,Falcon Motors Holdings,Energy,Singapore,456,114.74,22,8,3,2,0,high,0,34,1,2025-05-08,0
+LD-0458,Zenith Textiles Pvt Ltd,Education,"Kolkata, India",124,7.51,10,6,3,1,0,low,1,103,0,2025-12-29,1
+LD-0459,Brightwell Software Industries,FinTech,"Ahmedabad, India",2206,442.63,7,6,2,3,0,enterprise,1,83,0,2026-03-17,0
+LD-0460,Helix Cloud Industries,Logistics,"Bengaluru, India",504,76.32,29,8,4,0,0,high,1,16,0,2026-04-08,0
+LD-0461,Cedar Cloud Works,FinTech,"Jaipur, India",2515,493.27,16,13,8,1,1,enterprise,1,10,0,2026-02-04,1
+LD-0462,Horizon Robotics Pvt Ltd,Professional Services,"Jaipur, India",81,16.22,5,5,3,1,0,low,1,109,0,2025-11-08,0
+LD-0463,Orbit Mobility Group,FinTech,Singapore,32,3.85,17,14,8,3,0,medium,1,41,0,2025-04-10,0
+LD-0464,Silverline Media Ltd,Energy,"Delhi NCR, India",125,10.12,28,3,2,2,1,medium,0,61,0,2026-04-08,1
+LD-0465,Marigold Motors Technologies,Manufacturing,"Bengaluru, India",81,8.02,11,13,4,2,0,medium,0,77,0,2025-11-14,0
+LD-0466,Falcon Freight Works,Manufacturing,Singapore,5751,352.03,0,6,2,1,0,enterprise,0,12,0,2025-06-08,0
+LD-0467,Orbit Security Industries,Healthcare,"Delhi NCR, India",449,84.94,12,13,5,0,0,medium,1,27,0,2025-05-12,0
+LD-0468,Nimbus Pharma Solutions,FinTech,"Hyderabad, India",157,68.57,12,15,10,2,0,high,0,104,0,2025-08-28,0
+LD-0469,Meridian Freight Pvt Ltd,Retail,"Ahmedabad, India",1830,157.28,10,10,2,0,0,high,0,71,0,2025-06-08,0
+LD-0470,Lumen Agri Pvt Ltd,FinTech,"Mumbai, India",10661,1589.15,31,6,2,1,0,enterprise,0,60,0,2025-12-29,0
+LD-0471,Summit Biosciences Group,FinTech,"Chennai, India",2331,325.96,26,8,6,4,0,high,0,7,0,2026-03-20,1
+LD-0472,Aether Foods Systems,Manufacturing,"Mumbai, India",243,84.37,13,16,10,3,1,medium,1,32,0,2026-07-13,0
+LD-0473,Kite Logistics Works,Education,"Dubai, UAE",222,33.99,10,15,7,3,1,high,1,15,0,2026-08-11,1
+LD-0474,Lumen Energy Labs,Energy,"Kolkata, India",373,67.17,16,8,3,3,0,high,1,34,0,2026-02-24,0
+LD-0475,Helix Mobility Solutions,Healthcare,Singapore,111,30.32,9,2,0,0,1,high,0,20,0,2026-06-21,0
+LD-0476,Meridian Logistics Pvt Ltd,FinTech,"Dubai, UAE",11112,1142.78,20,2,1,1,1,high,0,22,0,2025-05-12,0
+LD-0477,Brightwell Freight Works,Healthcare,"Pune, India",183,86.16,14,7,1,0,0,high,0,60,0,2025-08-29,0
+LD-0478,Lotus Chemicals Technologies,Retail,"Chennai, India",144,22.65,17,11,3,2,0,medium,1,8,0,2025-09-07,0
+LD-0479,Oakridge Energy Labs,Healthcare,"Dubai, UAE",432,117.64,16,18,14,1,0,high,0,51,0,2025-09-23,0
+LD-0480,Keystone Media Technologies,Energy,"Delhi NCR, India",304,48.17,13,12,5,0,0,enterprise,0,59,0,2026-03-29,0
+LD-0481,Aether Pharma Technologies,Manufacturing,"Bengaluru, India",121,34.12,24,15,12,6,0,low,0,18,0,2025-09-29,0
+LD-0482,Pinnacle Cloud Labs,Logistics,"Bengaluru, India",1422,218.87,10,7,0,3,0,enterprise,1,26,1,2026-06-04,0
+LD-0483,Silverline Retail Pvt Ltd,Healthcare,"Ahmedabad, India",99,26.26,10,5,1,1,0,high,0,60,0,2026-03-13,0
+LD-0484,Vertex Agri Technologies,Professional Services,"Jaipur, India",351,40.18,7,15,5,1,0,high,0,81,0,2025-05-04,0
+LD-0485,Ember Insurance Technologies,Retail,"Hyderabad, India",31,5.18,9,6,3,1,1,low,0,82,0,2025-06-12,0
+LD-0486,Copper Steel Industries,FinTech,"Ahmedabad, India",142,8.45,26,17,11,1,0,low,0,11,1,2026-06-01,0
+LD-0487,Kite Energy Labs,Telecom,"Chennai, India",549,70.98,15,16,9,3,0,high,1,76,0,2025-04-12,1
+LD-0488,Ember Insurance Systems,FinTech,"Delhi NCR, India",1158,93.06,28,16,10,1,1,enterprise,1,65,0,2025-10-10,1
+LD-0489,Brightwell Logistics LLP,Professional Services,"Chennai, India",1977,229.22,21,15,4,0,0,high,0,141,0,2025-09-22,0
+LD-0490,Meridian Steel Holdings,Manufacturing,"Hyderabad, India",41,21.34,7,4,2,2,1,low,1,15,0,2025-05-29,1
+LD-0491,Aurora Freight Group,Education,"Ahmedabad, India",407,64.45,11,14,2,4,0,medium,0,112,0,2025-12-28,0
+LD-0492,Horizon Biosciences International,FinTech,"Mumbai, India",27,2.05,8,9,1,1,0,low,0,46,0,2025-10-23,0
+LD-0493,Forge Steel Ltd,Energy,"Delhi NCR, India",356,94.25,2,7,2,2,1,high,0,12,0,2026-06-04,1
+LD-0494,Cobalt Diagnostics Works,Professional Services,"Dubai, UAE",15,4.01,3,12,1,1,0,low,0,33,0,2026-07-01,0
+LD-0495,Marigold Infra Pvt Ltd,Telecom,"Dubai, UAE",594,92.12,6,8,2,1,0,high,0,3,1,2026-02-11,0
+LD-0496,Orbit Retail Solutions,Logistics,"Ahmedabad, India",47,9.30,32,15,7,4,1,low,0,1,0,2025-10-10,0
+LD-0497,Vanguard Steel Technologies,Energy,"Ahmedabad, India",539,103.93,41,8,4,4,1,medium,0,41,0,2025-04-12,0
+LD-0498,Kite Energy International,Retail,"Chennai, India",65,17.77,31,10,9,10,1,low,1,15,0,2025-06-24,0
+LD-0499,Meridian Software LLP,Healthcare,"Dubai, UAE",476,98.76,16,4,2,1,0,medium,0,53,0,2026-02-23,0
+LD-0500,Vertex Textiles Ltd,Logistics,"Mumbai, India",556,104.75,26,9,6,1,0,medium,0,26,0,2025-11-12,0

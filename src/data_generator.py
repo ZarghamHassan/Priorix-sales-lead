@@ -232,18 +232,18 @@ def _conversion_probability(engagement: dict, budget: str, rng: random.Random) -
     """Noisy logistic of observed signals. Not a trained model."""
     open_rate = engagement["emails_opened"] / max(1, engagement["emails_sent"])
     logit = (
-        -2.35
+        -3.15
         + 1.45 * float(engagement["demo_requested"])
         + 1.15 * float(engagement["decision_maker_identified"])
         + 0.85 * float(engagement["previous_conversion"])
-        + 0.022 * min(engagement["website_visits"], 70)
-        + 1.35 * open_rate
-        + 0.09 * min(engagement["previous_calls"], 10)
-        + 0.28 * (budget == "high")
-        + 0.22 * (budget == "enterprise")
-        - 0.28 * (budget == "low")
-        - 0.009 * engagement["days_since_last_contact"]
-        + rng.gauss(0.0, 1.05)
+        + 0.018 * min(engagement["website_visits"], 70)
+        + 1.15 * open_rate
+        + 0.07 * min(engagement["previous_calls"], 10)
+        + 0.22 * (budget == "high")
+        + 0.18 * (budget == "enterprise")
+        - 0.32 * (budget == "low")
+        - 0.010 * engagement["days_since_last_contact"]
+        + rng.gauss(0.0, 1.10)
     )
     return _sigmoid(logit)
 
