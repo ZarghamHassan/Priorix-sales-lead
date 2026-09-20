@@ -11,9 +11,9 @@ from __future__ import annotations
 import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator, Mapping
+from typing import Any, Iterator, Mapping, Sequence
 
-from src.config import SQLITE_PATH, UPDATABLE_LEAD_FIELDS, Lead
+from src.config import SQLITE_PATH, UPDATABLE_LEAD_FIELDS, Lead, PriorityResult
 from src.data_cleaning import validate_leads
 
 LEADS_TABLE_SQL = """
@@ -44,6 +44,10 @@ CREATE TABLE IF NOT EXISTS lead_insights (
     lead_id TEXT PRIMARY KEY,
     predicted_probability REAL,
     priority_score REAL,
+    deal_value_score REAL,
+    engagement_score REAL,
+    recency_score REAL,
+    priority_category TEXT,
     ai_explanation TEXT,
     recommended_action TEXT,
     generated_message TEXT,
@@ -52,6 +56,13 @@ CREATE TABLE IF NOT EXISTS lead_insights (
     FOREIGN KEY (lead_id) REFERENCES leads(lead_id)
 );
 """
+
+INSIGHT_EXTRA_COLUMNS = (
+    ("deal_value_score", "REAL"),
+    ("engagement_score", "REAL"),
+    ("recency_score", "REAL"),
+    ("priority_category", "TEXT"),
+)
 
 INSERT_LEAD_SQL = """
 INSERT INTO leads (
@@ -98,7 +109,15 @@ def initialize_database(db_path: Path | None = None, reset: bool = False) -> Pat
             connection.execute("DROP TABLE IF EXISTS leads")
         connection.execute(LEADS_TABLE_SQL)
         connection.execute(LEAD_INSIGHTS_TABLE_SQL)
+        _ensure_insight_columns(connection)
     return path
+
+
+def _ensure_insight_columns(connection: sqlite3.Connection) -> None:
+    existing = {row[1] for row in connection.execute("PRAGMA table_info(lead_insights)")}
+    for name, col_type in INSIGHT_EXTRA_COLUMNS:
+        if name not in existing:
+            connection.execute(f"ALTER TABLE lead_insights ADD COLUMN {name} {col_type}")
 
 
 def _row_to_lead(row: Mapping[str, Any]) -> Lead:
@@ -227,3 +246,70 @@ def update_lead(
     if refreshed is None:
         raise RuntimeError(f"Lead {lead_id} disappeared after update")
     return refreshed
+
+
+UPSERT_INSIGHT_SQL = """
+INSERT INTO lead_insights (
+    lead_id,
+    predicted_probability,
+    priority_score,
+    deal_value_score,
+    engagement_score,
+    recency_score,
+    priority_category,
+    model_version
+) VALUES (
+    :lead_id,
+    :predicted_probability,
+    :priority_score,
+    :deal_value_score,
+    :engagement_score,
+    :recency_score,
+    :priority_category,
+    :model_version
+)
+ON CONFLICT(lead_id) DO UPDATE SET
+    predicted_probability = excluded.predicted_probability,
+    priority_score = excluded.priority_score,
+    deal_value_score = excluded.deal_value_score,
+    engagement_score = excluded.engagement_score,
+    recency_score = excluded.recency_score,
+    priority_category = excluded.priority_category,
+    model_version = excluded.model_version
+"""
+
+
+def save_priority_insights(
+    results: Sequence[PriorityResult],
+    db_path: Path | None = None,
+    model_version: str = "module3-priority-v1",
+) -> int:
+    """Write Module 2/3 scores into lead_insights. Does not touch leads."""
+    if not results:
+        return 0
+    initialize_database(db_path, reset=False)
+    payload = [
+        {
+            "lead_id": row.lead_id,
+            "predicted_probability": row.conversion_probability,
+            "priority_score": row.priority_score,
+            "deal_value_score": row.deal_value_score,
+            "engagement_score": row.engagement_score,
+            "recency_score": row.recency_score,
+            "priority_category": row.priority_category,
+            "model_version": model_version,
+        }
+        for row in results
+    ]
+    with connect(db_path) as connection:
+        connection.executemany(UPSERT_INSIGHT_SQL, payload)
+    return len(payload)
+
+
+def get_lead_insights(lead_id: str, db_path: Path | None = None) -> dict[str, Any] | None:
+    with connect(db_path) as connection:
+        row = connection.execute(
+            "SELECT * FROM lead_insights WHERE lead_id = ?",
+            (lead_id,),
+        ).fetchone()
+    return dict(row) if row is not None else None

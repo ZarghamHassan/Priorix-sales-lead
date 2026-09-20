@@ -10,6 +10,8 @@ from database.database import (
     insert_leads,
     search_leads,
     update_lead,
+    save_priority_insights,
+    get_lead_insights,
 )
 
 __all__ = [
@@ -22,4 +24,6 @@ __all__ = [
     "insert_leads",
     "search_leads",
     "update_lead",
+    "save_priority_insights",
+    "get_lead_insights",
 ]

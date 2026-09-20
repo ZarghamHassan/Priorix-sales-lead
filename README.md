@@ -2,7 +2,7 @@
 
 MBA group-project prototype. A sales team should spend time on the leads most likely to convert, with a clear next action and a draft message — not a spreadsheet of hunches.
 
-**Current phase: Module 2 — conversion prediction.** The CRM is in place and a conversion model is trained. Priority scoring, LLM, LangGraph, and Streamlit are not built yet.
+**Current phase: Module 3 — AI priority scoring.** The CRM and conversion model are in place. LLM explanations, LangGraph, outreach, and Streamlit are not built yet.
 
 ## Objective
 
@@ -25,7 +25,7 @@ A full agent that predicts, explains, and writes to a CRM in one jump is hard to
 | 0 | Layout, contracts, tool names |
 | Module 1 (done) | Repeatable fake CRM we can query and update |
 | Module 2 (done) | A conversion probability we can inspect |
-| Module 3 | A transparent priority score on top of that probability |
+| Module 3 (done) | A transparent priority score on top of that probability |
 | Module 4 | Human-readable explanation, action, and outreach text |
 | Module 5 | An agent that *calls* those capabilities instead of hiding logic inside one prompt |
 | Module 6 | A dashboard a non-technical audience can click through |
@@ -209,11 +209,89 @@ Top **global** Random Forest importances (same ranking for every lead): email op
 - `predicted_class` at threshold 0.5 is a convenience. Prioritization should use the **probability**.
 - Unseen industries/locations do not crash scoring (one-hot `handle_unknown="ignore"`), but the model has no real-world knowledge of those segments.
 
+## Module 3 — AI priority scoring engine
+
+Purpose: turn conversion probability into a **business queue**. Salespeople have limited daily capacity; they should not simply call the lead with the highest P(convert). A small, hot startup and a large, lukewarm account are not the same opportunity.
+
+There is **no LLM** here. The score is a documented weighted sum so an MBA audience can audit it on a slide.
+
+### Formula
+
+Every component is first mapped to **0–100**, then:
+
+```
+priority_score =
+    0.50 × conversion_score
+  + 0.20 × deal_value_score
+  + 0.15 × engagement_score
+  + 0.15 × recency_score
+```
+
+Weights live in one place: `PRIORITY_WEIGHTS` in `src/config.py`. They are not copied through the codebase.
+
+`conversion_score` is Module 2’s probability × 100 (0.82 → 82). The engine calls `predict_conversion`; it does not retrain the model.
+
+### Component definitions
+
+**Deal value.** Proxy = `annual_revenue_cr`. Normalized with **winsorized min–max** using frozen caps from the seed-42 CRM (~5th to 95th percentile): 5 to 1,300 crore. Revenue below 5 → 0; above 1,300 → 100. That stops one giant synthetic conglomerate from swallowing the scale. Caps are constants, not recomputed from the current batch, so scoring one lead is deterministic.
+
+**Engagement.** Weighted mix of *normalized* signals (not a raw sum of counts):
+
+| Signal | 0–100 mapping | Weight |
+| --- | --- | --- |
+| Website visits | linear, clipped at 40 | 0.20 |
+| Email open rate | opened / sent; 0 if sent = 0 | 0.20 |
+| Emails opened | linear, clipped at 12 | 0.15 |
+| Previous calls | linear, clipped at 8 | 0.15 |
+| Demo requested | 100 if true, else 0 | 0.15 |
+| Decision maker identified | 100 if true, else 0 | 0.15 |
+
+**Recency.** From `days_since_last_contact` only (no system clock): 0 days → 100; 120+ days → 0; linear in between (`RECENCY_HORIZON_DAYS = 120`).
+
+### Categories
+
+Configurable in `PRIORITY_CATEGORY_THRESHOLDS`:
+
+| Score | Category |
+| --- | --- |
+| 80–100 | HIGH |
+| 50–79.99 | MEDIUM |
+| 0–49.99 | LOW |
+
+### Sales capacity
+
+`DEFAULT_DAILY_CAPACITY = 10` in `src/config.py`.
+
+```python
+from src.priority_engine import daily_priority_queue, rank_leads
+
+daily_priority_queue(leads)          # top 10
+rank_leads(leads, limit=10)          # same idea, explicit limit
+```
+
+Tie-break (deterministic): higher `priority_score`, then higher conversion probability, then `lead_id` ascending.
+
+### API
+
+```python
+from database.database import get_all_leads, save_priority_insights
+from src.priority_engine import calculate_priority, calculate_priorities, rank_leads
+
+lead_result = calculate_priority(lead)
+all_results = calculate_priorities(get_all_leads())
+top10 = rank_leads(get_all_leads(), limit=10)
+save_priority_insights(all_results)  # lead_insights table, not the leads row
+```
+
+`PriorityResult` (same contract in `src/config.py`) includes component scores, category, and `rationale_keys` such as `"strong engagement"` — structured facts for Module 4, not salesperson prose.
+
+Refresh scores and print the daily queue:
+
+```bash
+python3 -m src.priority_engine
+```
+
 ## Remaining modules
-
-### Module 3 — Priority scoring engine (not started)
-
-Combine probability with deal context in deterministic code. Tool: `calculate_priority()`.
 
 ### Module 4 — LLM explanation + recommendation (not started)
 
@@ -276,6 +354,7 @@ database/database.py
 src/config.py
 src/data_generator.py
 src/data_cleaning.py
+src/priority_engine.py
 models/train_model.py
 models/predictor.py
 models/preprocessing.py
@@ -289,6 +368,5 @@ tests/
 
 ## What this phase does not include
 
-- No priority scoring, LLM copy, LangGraph graph, or Streamlit app
-- No `tools/` wrappers yet — call `models.predictor.predict_conversion` directly
-- No claims that these metrics will transfer to a live corporate CRM
+- No LLM copy, LangGraph graph, outreach drafts, or Streamlit app
+- No `tools/` wrappers yet — call `src.priority_engine.calculate_priority` directly

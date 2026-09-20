@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Literal, Mapping
 
 PROJECT_NAME = "AI Sales-Lead Prioritization and Action Recommender"
-PROJECT_PHASE = "2-prediction"
+PROJECT_PHASE = "3-priority"
 
 # Repository root (this file lives in src/)
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -190,6 +190,51 @@ class Lead:
 LEAD_FIELDS: tuple[str, ...] = tuple(f.name for f in fields(Lead))
 UPDATABLE_LEAD_FIELDS = frozenset(name for name in LEAD_FIELDS if name != "lead_id")
 
+# ---------------------------------------------------------------------------
+# Module 3 — priority weights and caps (single source of truth)
+# ---------------------------------------------------------------------------
+# Frozen from the seed-42 500-lead CRM so a single outlier cannot dominate
+# and so a one-lead score does not depend on whoever else is in the batch.
+PRIORITY_WEIGHTS = {
+    "conversion": 0.50,
+    "deal_value": 0.20,
+    "engagement": 0.15,
+    "recency": 0.15,
+}
+
+PRIORITY_CATEGORY_THRESHOLDS = {
+    "HIGH": 80.0,  # 80–100
+    "MEDIUM": 50.0,  # 50–79.99; below MEDIUM is LOW
+}
+
+DEFAULT_DAILY_CAPACITY = 10
+
+# Deal-value proxy: annual_revenue_cr, winsorized min-max using ~p5–p95.
+DEAL_VALUE_CLIP_LOW_CR = 5.0
+DEAL_VALUE_CLIP_HIGH_CR = 1300.0
+
+# Engagement raw-count caps (~p95 of the synthetic CRM).
+ENGAGEMENT_VISIT_CAP = 40.0
+ENGAGEMENT_EMAILS_OPENED_CAP = 12.0
+ENGAGEMENT_CALLS_CAP = 8.0
+ENGAGEMENT_COMPONENT_WEIGHTS = {
+    "website_visits": 0.20,
+    "email_open_rate": 0.20,
+    "emails_opened": 0.15,
+    "previous_calls": 0.15,
+    "demo_requested": 0.15,
+    "decision_maker_identified": 0.15,
+}
+
+# Recency: 0 days since contact -> 100; RECENCY_HORIZON_DAYS or more -> 0.
+RECENCY_HORIZON_DAYS = 120
+
+# Structured fact labels (not salesperson prose) for Module 4.
+PRIORITY_FACTOR_THRESHOLDS = {
+    "high": 70.0,
+    "low": 40.0,
+}
+
 
 @dataclass
 class ConversionPrediction:
@@ -203,14 +248,37 @@ class ConversionPrediction:
 
 @dataclass
 class PriorityResult:
-    """Output of Module 3 — rankable score plus the inputs that produced it."""
+    """Output of Module 3 — transparent, rankable business priority.
+
+    Component scores are 0–100. ``conversion_probability`` stays on 0–1
+    so it matches Module 2. ``estimated_deal_value`` is the raw revenue
+    proxy (crore INR). ``recency_weight`` is the 0–100 recency score
+    under the original field name.
+    """
 
     lead_id: str
     priority_score: float
     conversion_probability: float
     estimated_deal_value: float
     recency_weight: float
+    deal_value_score: float
+    engagement_score: float
+    recency_score: float
+    priority_category: str
+    conversion_probability_score: float
     rationale_keys: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        return {
+            "lead_id": self.lead_id,
+            "conversion_probability": self.conversion_probability,
+            "deal_value_score": self.deal_value_score,
+            "engagement_score": self.engagement_score,
+            "recency_score": self.recency_score,
+            "priority_score": self.priority_score,
+            "priority_category": self.priority_category,
+            "top_factors": list(self.rationale_keys),
+        }
 
 
 @dataclass
