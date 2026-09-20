@@ -2,18 +2,17 @@
 
 Keep settings and data shapes in one place so CRM, models, scoring, LLM,
 and the future LangGraph agent all speak the same language.
-
-Nothing here trains a model, calls an LLM, or talks to a live CRM yet.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
+from datetime import date, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal, Mapping
 
 PROJECT_NAME = "AI Sales-Lead Prioritization and Action Recommender"
-PROJECT_PHASE = "0-architecture"
+PROJECT_PHASE = "1-crm"
 
 # Repository root (this file lives in src/)
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -22,9 +21,16 @@ DATA_PROCESSED_DIR = ROOT_DIR / "data" / "processed"
 DATABASE_DIR = ROOT_DIR / "database"
 MODELS_DIR = ROOT_DIR / "models"
 
-# Default local SQLite CRM. Swap this path (or the backend) in Module 1
-# without changing tool signatures.
-SQLITE_PATH = DATABASE_DIR / "leads.db"
+RAW_LEADS_CSV = DATA_RAW_DIR / "leads.csv"
+PROCESSED_LEADS_CSV = DATA_PROCESSED_DIR / "leads.csv"
+SQLITE_PATH = DATABASE_DIR / "crm.db"
+
+DEFAULT_LEAD_COUNT = 500
+DEFAULT_SEED = 42
+# Frozen "today" so generated dates stay stable across runs.
+REFERENCE_DATE = date(2026, 9, 20)
+
+BudgetLevel = Literal["low", "medium", "high", "enterprise"]
 
 LeadStatus = Literal[
     "new",
@@ -47,27 +53,141 @@ RecommendedAction = Literal[
 ]
 
 
+def _as_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)) and value in (0, 1):
+        return bool(int(value))
+    if isinstance(value, str):
+        lowered = value.strip().lower()
+        if lowered in {"1", "true", "yes", "y"}:
+            return True
+        if lowered in {"0", "false", "no", "n"}:
+            return False
+    raise ValueError(f"Cannot interpret boolean value: {value!r}")
+
+
+def _as_int(value: Any) -> int:
+    if isinstance(value, bool):
+        raise ValueError("Boolean is not a valid integer field value.")
+    return int(value)
+
+
+def _as_float(value: Any) -> float:
+    if isinstance(value, bool):
+        raise ValueError("Boolean is not a valid float field value.")
+    return float(value)
+
+
+def _as_date(value: Any) -> date:
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    if isinstance(value, str):
+        return date.fromisoformat(value.strip())
+    raise ValueError(f"Cannot interpret date value: {value!r}")
+
+
+def _as_converted(value: Any) -> int:
+    if isinstance(value, bool):
+        return int(value)
+    converted = int(value)
+    if converted not in (0, 1):
+        raise ValueError(f"converted must be 0 or 1, got {value!r}")
+    return converted
+
+
 @dataclass
 class Lead:
-    """Canonical lead record used across modules.
+    """Canonical CRM lead record used across every module.
 
-    Module 1 persists this shape. Later modules add scores and text
-    without replacing the core identity fields.
+    Module 1 persists this shape. Later modules add scores and text in a
+    separate ``lead_insights`` table rather than competing lead classes.
     """
 
     lead_id: str
-    company: str
-    contact_name: str
-    email: str
+    company_name: str
     industry: str
+    location: str
     company_size: int
-    country: str
-    source: str
-    status: LeadStatus
-    last_activity_days: int
-    engagement_score: float
-    estimated_deal_value: float
-    notes: str = ""
+    annual_revenue_cr: float
+    website_visits: int
+    emails_sent: int
+    emails_opened: int
+    previous_calls: int
+    demo_requested: bool
+    budget_level: str
+    decision_maker_identified: bool
+    days_since_last_contact: int
+    previous_conversion: bool
+    lead_created_date: date
+    converted: int
+
+    @classmethod
+    def from_mapping(cls, row: Mapping[str, Any]) -> "Lead":
+        """Build a Lead from a CSV row or SQLite mapping."""
+        return cls(
+            lead_id=str(row["lead_id"]).strip(),
+            company_name=str(row["company_name"]).strip(),
+            industry=str(row["industry"]).strip(),
+            location=str(row["location"]).strip(),
+            company_size=_as_int(row["company_size"]),
+            annual_revenue_cr=_as_float(row["annual_revenue_cr"]),
+            website_visits=_as_int(row["website_visits"]),
+            emails_sent=_as_int(row["emails_sent"]),
+            emails_opened=_as_int(row["emails_opened"]),
+            previous_calls=_as_int(row["previous_calls"]),
+            demo_requested=_as_bool(row["demo_requested"]),
+            budget_level=str(row["budget_level"]).strip().lower(),
+            decision_maker_identified=_as_bool(row["decision_maker_identified"]),
+            days_since_last_contact=_as_int(row["days_since_last_contact"]),
+            previous_conversion=_as_bool(row["previous_conversion"]),
+            lead_created_date=_as_date(row["lead_created_date"]),
+            converted=_as_converted(row["converted"]),
+        )
+
+    def to_csv_row(self) -> dict[str, str]:
+        return {
+            "lead_id": self.lead_id,
+            "company_name": self.company_name,
+            "industry": self.industry,
+            "location": self.location,
+            "company_size": str(self.company_size),
+            "annual_revenue_cr": f"{self.annual_revenue_cr:.2f}",
+            "website_visits": str(self.website_visits),
+            "emails_sent": str(self.emails_sent),
+            "emails_opened": str(self.emails_opened),
+            "previous_calls": str(self.previous_calls),
+            "demo_requested": "1" if self.demo_requested else "0",
+            "budget_level": self.budget_level,
+            "decision_maker_identified": "1" if self.decision_maker_identified else "0",
+            "days_since_last_contact": str(self.days_since_last_contact),
+            "previous_conversion": "1" if self.previous_conversion else "0",
+            "lead_created_date": self.lead_created_date.isoformat(),
+            "converted": str(self.converted),
+        }
+
+    def to_db_params(self) -> dict[str, Any]:
+        row = self.to_csv_row()
+        return {
+            **row,
+            "company_size": self.company_size,
+            "annual_revenue_cr": round(self.annual_revenue_cr, 2),
+            "website_visits": self.website_visits,
+            "emails_sent": self.emails_sent,
+            "emails_opened": self.emails_opened,
+            "previous_calls": self.previous_calls,
+            "demo_requested": int(self.demo_requested),
+            "decision_maker_identified": int(self.decision_maker_identified),
+            "days_since_last_contact": self.days_since_last_contact,
+            "previous_conversion": int(self.previous_conversion),
+            "converted": int(self.converted),
+        }
+
+
+LEAD_FIELDS: tuple[str, ...] = tuple(f.name for f in fields(Lead))
+UPDATABLE_LEAD_FIELDS = frozenset(name for name in LEAD_FIELDS if name != "lead_id")
 
 
 @dataclass
@@ -103,21 +223,10 @@ class Recommendation:
 
 
 # ---------------------------------------------------------------------------
-# Future LangGraph tool surface (contracts only — do not implement yet)
+# Future LangGraph tool surface (contracts only — do not implement as tools)
 # ---------------------------------------------------------------------------
-# The agent in Module 5 should call these capabilities as tools. Names are
-# frozen early so each module can implement the body later without renaming.
-#
-#   get_lead(lead_id) -> Lead
-#   search_leads(...) -> list[Lead]
-#   get_customer_history(lead_id) -> list[dict]
-#   predict_conversion(lead_id | Lead) -> ConversionPrediction
-#   calculate_priority(lead, prediction) -> PriorityResult
-#   explain_lead(lead, prediction, priority) -> str
-#   recommend_action(lead, prediction, priority) -> RecommendedAction
-#   generate_outreach(lead, action) -> str
-#   update_lead(lead_id, fields) -> Lead
-#
+# Module 1 implements the CRM functions that those tools will wrap later:
+# get_lead_by_id, search_leads, update_lead. Agent wrappers stay in tools/.
 FUTURE_AGENT_TOOLS = (
     "get_lead",
     "search_leads",

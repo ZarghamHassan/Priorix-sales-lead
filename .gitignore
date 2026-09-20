@@ -7,5 +7,7 @@ venv/
 database/*.db
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/leads.csv
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/leads.csv
