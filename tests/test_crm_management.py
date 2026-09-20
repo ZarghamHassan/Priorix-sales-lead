@@ -214,3 +214,68 @@ class CrmManagementTests(unittest.TestCase):
         self.assertNotIn('st.session_state["agent_task"] =', crm)
         self.assertIn("on_click=_set_agent_task_input", ui)
         self.assertIn("CRM Management", ui)
+
+
+class CrmModeUiTests(unittest.TestCase):
+    def test_default_crm_mode_is_browse(self) -> None:
+        from dashboard.crm_page import ensure_crm_mode
+
+        session: dict = {}
+        self.assertEqual(ensure_crm_mode(session), "browse")
+        self.assertEqual(session["crm_mode"], "browse")
+
+    def test_add_lead_switches_to_add_mode(self) -> None:
+        from dashboard.crm_page import apply_crm_mode, crm_ui_sections
+
+        session = {"crm_mode": "browse"}
+        apply_crm_mode(session, "add")
+        self.assertEqual(session["crm_mode"], "add")
+        sections = crm_ui_sections("add")
+        self.assertIn("add_form", sections)
+        self.assertNotIn("filters", sections)
+        self.assertNotIn("table", sections)
+
+    def test_cancel_and_successful_add_return_to_browse(self) -> None:
+        from dashboard.crm_page import apply_crm_mode
+
+        session = {"crm_mode": "add", "crm_form_nonce": 0}
+        apply_crm_mode(session, "browse", discard_form=True)
+        self.assertEqual(session["crm_mode"], "browse")
+        self.assertEqual(session["crm_form_nonce"], 1)
+        session["crm_mode"] = "add"
+        apply_crm_mode(session, "browse", discard_form=True)
+        self.assertEqual(session["crm_mode"], "browse")
+
+    def test_other_modes_hide_browse_components(self) -> None:
+        from dashboard.crm_page import crm_ui_sections
+
+        for mode in ("add", "edit", "delete", "reset"):
+            sections = crm_ui_sections(mode)
+            self.assertNotIn("filters", sections, mode)
+            self.assertNotIn("table", sections, mode)
+            self.assertNotIn("actions", sections, mode)
+            self.assertIn("back", sections)
+
+    def test_page_renders_one_mode_branch(self) -> None:
+        source = Path("dashboard/crm_page.py").read_text(encoding="utf-8")
+        browse = source.split("def render_browse()")[1].split("def render_add()")[0]
+        add = source.split("def render_add()")[1].split("def render_edit()")[0]
+        edit = source.split("def render_edit()")[1].split("def render_delete()")[0]
+        delete = source.split("def render_delete()")[1].split("def render_reset()")[0]
+        reset = source.split("def render_reset()")[1].split("def page_crm()")[0]
+        dispatcher = source.split("def page_crm()")[1]
+        self.assertIn("Search / filters", browse)
+        self.assertIn("st.dataframe", browse)
+        for body in (add, edit, delete, reset):
+            self.assertNotIn("Search / filters", body)
+            self.assertNotIn("st.dataframe", body)
+            self.assertIn("_back_row()", body)
+        self.assertIn("Back to CRM", source)
+        self.assertIn('if mode == "browse":', dispatcher)
+        self.assertIn("render_browse()", dispatcher)
+        self.assertIn("render_add()", dispatcher)
+        self.assertIn("render_edit()", dispatcher)
+        self.assertIn("render_delete()", dispatcher)
+        self.assertIn("render_reset()", dispatcher)
+        self.assertNotIn('key="crm_mode"', source)
+        self.assertNotIn('st.session_state["agent_task"] =', source)

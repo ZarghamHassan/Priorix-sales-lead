@@ -60,6 +60,7 @@ def _init_state() -> None:
         "nav": "Command Center",
         "selected_lead_id": "LD-0027",
         "agent_task_input": PRESETS["Analyze LD-0027"],
+        "crm_mode": "browse",
         "agent_thread_id": None,
         "agent_report": None,
         "pending_approval": None,
