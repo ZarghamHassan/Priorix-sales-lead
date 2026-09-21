@@ -10,6 +10,13 @@ import streamlit as st
 
 from agent.runtime import build_graph, new_thread_id, resume_agent_task, start_agent_task
 from dashboard.agent_view import build_agent_decision
+from dashboard.charts import (
+    conversion_bar_chart,
+    priority_bar_chart,
+    scatter_chart,
+    selected_lead_id_from_event,
+)
+from dashboard.crm_page import page_crm
 from dashboard.data import (
     clear_data_cache,
     filter_leads,
@@ -368,9 +375,51 @@ def render_approval() -> None:
             st.rerun()
 
 
+def _analyze_chart_lead() -> None:
+    lead_id = st.session_state.get("cc_selected_lead_id")
+    if not lead_id:
+        return
+    st.session_state["agent_task_input"] = (
+        f"Analyze lead {lead_id} and tell me what the salesperson should do next."
+    )
+    st.session_state["selected_lead_id"] = lead_id
+    st.session_state["nav"] = "AI Sales Agent"
+
+
+def render_command_charts(frame) -> None:
+    st.subheader("Priority distribution")
+    st.caption("Live Module 3 categories on the current CRM. Counts are not hard-coded.")
+    st.altair_chart(priority_bar_chart(frame), use_container_width=True)
+    st.subheader("Conversion probability distribution")
+    st.caption("Existing Random Forest scores, binned. The model is not retrained.")
+    st.altair_chart(conversion_bar_chart(frame), use_container_width=True)
+    st.subheader("Conversion vs priority")
+    st.caption("Each point is one CRM lead. Click a point to inspect it.")
+    event = st.altair_chart(scatter_chart(frame), use_container_width=True, on_select="rerun", key="cc_scatter")
+    picked = selected_lead_id_from_event(event)
+    if picked:
+        st.session_state["cc_selected_lead_id"] = picked
+    selected_id = st.session_state.get("cc_selected_lead_id")
+    if selected_id:
+        match = frame.loc[frame["lead_id"] == selected_id]
+        if not match.empty:
+            row = match.iloc[0]
+            st.write(
+                {
+                    "Lead ID": row["lead_id"],
+                    "Company": row["company_name"],
+                    "Conversion probability": f"{float(row['conversion_probability']) * 100:.1f}%",
+                    "Priority score": round(float(row["priority_score"]), 2),
+                    "Priority category": row["priority_category"],
+                }
+            )
+            st.button("Analyze with AI Agent", on_click=_analyze_chart_lead)
+
+
 def page_command_center(metrics: dict[str, Any]) -> None:
     st.header("Pipeline overview")
     _kpi_row(metrics)
+    render_command_charts(scored_table())
     st.subheader("Today's top 10")
     st.caption("Deterministic Module 3 ranking. Recommended action appears only if already stored.")
     table = top_priorities()

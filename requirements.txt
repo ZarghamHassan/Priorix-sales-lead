@@ -6,3 +6,4 @@ langgraph>=0.6
 langchain-core>=0.3
 langchain-openai>=0.3
 streamlit>=1.36
+altair>=5.0
