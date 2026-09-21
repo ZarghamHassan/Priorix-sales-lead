@@ -250,6 +250,8 @@ class LeadPrioritizationPageTests(unittest.TestCase):
         self.assertIn("Lead Details", page)
         self.assertIn("AI Prioritization", page)
         self.assertIn("Recommended Action", page)
+        self.assertIn("inspect-metrics", page)
+        self.assertNotIn("st.write(", page)
 
     def test_handoff_rejects_unknown_lead(self) -> None:
         with self.assertRaises(KeyError):

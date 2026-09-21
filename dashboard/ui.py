@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import traceback
 from typing import Any
 
@@ -127,6 +128,20 @@ def _inject_css() -> None:
         .cat-LOW {color: #8b949e;}
         .action-hero {font-size: 1.55rem; font-weight: 700; margin: 0.2rem 0 0.6rem 0; color: #e6edf3;}
         .section-head {font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: #8b949e; margin: 1.1rem 0 0.4rem 0;}
+        .inspect-grid {display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.55rem; margin: 0 0 0.35rem 0;}
+        .inspect-field {background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 0.55rem 0.7rem;}
+        .inspect-field .label {color: #8b949e; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;}
+        .inspect-field .value {font-size: 0.92rem; font-weight: 600; color: #e6edf3; margin-top: 0.18rem; line-height: 1.25;}
+        .inspect-metrics {display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.55rem; margin: 0 0 0.2rem 0;}
+        .inspect-metric {background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 0.65rem 0.75rem;}
+        .inspect-metric .label {color: #8b949e; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;}
+        .inspect-metric .value {font-size: 1.22rem; font-weight: 700; color: #e6edf3; margin-top: 0.18rem;}
+        .inspect-metric .value.cat-HIGH {color: #f85149;}
+        .inspect-metric .value.cat-MEDIUM {color: #d29922;}
+        .inspect-metric .value.cat-LOW {color: #8b949e;}
+        @media (max-width: 900px) {
+          .inspect-grid, .inspect-metrics {grid-template-columns: repeat(2, 1fr);}
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -399,6 +414,16 @@ def _handoff_prio_to_agent() -> None:
     st.session_state["nav"] = payload["nav"]
 
 
+def _inspect_cells(kind: str, items: list[tuple[str, str, str]]) -> str:
+    inner = []
+    for label, value, extra in items:
+        inner.append(
+            f'<div class="{kind}"><div class="label">{html.escape(label)}</div>'
+            f'<div class="value {extra}">{html.escape(value)}</div></div>'
+        )
+    return "".join(inner)
+
+
 def _dataframe_selected_lead_id(event: Any, frame: pd.DataFrame) -> str | None:
     selection = getattr(event, "selection", None)
     if selection is None and isinstance(event, dict):
@@ -565,27 +590,44 @@ def page_prioritization() -> None:
         st.error(_friendly_error(exc))
         return
     st.markdown('<div class="section-head">Lead Details</div>', unsafe_allow_html=True)
-    st.write(
-        {
-            "Lead ID": snap["lead_id"],
-            "Company name": snap["company_name"],
-            "Industry": snap["industry"],
-            "Location": snap["location"],
-            "Budget level": snap["budget_level"],
-        }
+    st.markdown(
+        '<div class="inspect-grid">'
+        + _inspect_cells(
+            "inspect-field",
+            [
+                ("Lead ID", str(snap["lead_id"]), ""),
+                ("Company", str(snap["company_name"]), ""),
+                ("Industry", str(snap["industry"]), ""),
+                ("Location", str(snap["location"]), ""),
+                ("Budget", str(snap["budget_level"]).title(), ""),
+            ],
+        )
+        + "</div>",
+        unsafe_allow_html=True,
     )
     st.markdown('<div class="section-head">AI Prioritization</div>', unsafe_allow_html=True)
-    st.write(
-        {
-            "Priority Score": round(float(snap["priority_score"]), 2),
-            "Priority Category": snap["priority_category"],
-            "Conversion Probability": f"{float(snap['conversion_probability']) * 100:.1f}%",
-            "Engagement Score": round(float(snap["engagement_score"]), 2),
-            "Recency Score": round(float(snap["recency_score"]), 2),
-        }
+    category = str(snap["priority_category"])
+    st.markdown(
+        '<div class="inspect-metrics">'
+        + _inspect_cells(
+            "inspect-metric",
+            [
+                ("Priority Score", f"{float(snap['priority_score']):.2f}", ""),
+                ("Priority Category", category, f"cat-{html.escape(category)}"),
+                (
+                    "Conversion Probability",
+                    f"{float(snap['conversion_probability']) * 100:.1f}%",
+                    "",
+                ),
+                ("Engagement Score", f"{float(snap['engagement_score']):.2f}", ""),
+                ("Recency Score", f"{float(snap['recency_score']):.2f}", ""),
+            ],
+        )
+        + "</div>",
+        unsafe_allow_html=True,
     )
     st.markdown('<div class="section-head">Recommended Action</div>', unsafe_allow_html=True)
-    st.markdown(f'<div class="action-hero">{snap["recommended_action"]}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="action-hero">{html.escape(str(snap["recommended_action"]))}</div>', unsafe_allow_html=True)
     st.button("Analyze with Agent", type="primary", on_click=_handoff_prio_to_agent)
 
 
