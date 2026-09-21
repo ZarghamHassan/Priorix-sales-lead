@@ -149,10 +149,8 @@ def _kpi_row(metrics: dict[str, Any]) -> None:
 
 
 def _header(metrics: dict[str, Any]) -> None:
-    st.title("AI Sales Command Center")
-    st.caption(
-        "AI-powered B2B lead prioritization, explanation and next-action recommendation."
-    )
+    st.title("Priorix")
+    st.caption("AI Sales Command Center")
     mode = metrics["llm_mode"]
     st.markdown(
         f"""
@@ -728,7 +726,7 @@ def page_demo() -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="AI Sales Command Center", layout="wide")
+    st.set_page_config(page_title="Priorix", layout="wide")
     _inject_css()
     _init_state()
     try:
