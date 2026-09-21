@@ -59,21 +59,30 @@ def scatter_points(frame: pd.DataFrame | None = None) -> pd.DataFrame:
 
 def priority_bar_chart(frame: pd.DataFrame | None = None) -> alt.Chart:
     data = priority_distribution(frame)
+    total = int(data["leads"].sum()) or 1
+    data = data.copy()
+    data["slice_label"] = [
+        f"{row.priority_category}  {int(row.leads)}  ({int(row.leads) / total:.0%})"
+        for row in data.itertuples(index=False)
+    ]
     return (
         alt.Chart(data)
-        .mark_bar(size=48, cornerRadiusEnd=4)
+        .mark_arc(stroke="#0E1117", strokeWidth=1)
         .encode(
-            x=alt.X("priority_category:N", sort=list(PRIORITY_ORDER), title="Priority"),
-            y=alt.Y("leads:Q", title="Leads"),
+            theta=alt.Theta("leads:Q", stack=True),
             color=alt.Color(
-                "priority_category:N",
+                "slice_label:N",
+                sort=list(data["slice_label"]),
                 scale=alt.Scale(
-                    domain=list(PRIORITY_ORDER),
+                    domain=list(data["slice_label"]),
                     range=[PRIORITY_COLORS[name] for name in PRIORITY_ORDER],
                 ),
-                legend=None,
+                legend=alt.Legend(title="Priority", labelColor="#E6EDF3", titleColor="#8B949E"),
             ),
-            tooltip=["priority_category", "leads"],
+            tooltip=[
+                alt.Tooltip("priority_category:N", title="Priority"),
+                alt.Tooltip("leads:Q", title="Leads"),
+            ],
         )
         .properties(height=260)
     )
