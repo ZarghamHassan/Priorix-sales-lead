@@ -11,8 +11,10 @@ import streamlit as st
 from agent.runtime import build_graph, new_thread_id, resume_agent_task, start_agent_task
 from dashboard.agent_view import build_agent_decision
 from dashboard.charts import (
+    PRIORITY_COLORS,
+    PRIORITY_ORDER,
     conversion_bar_chart,
-    priority_bar_chart,
+    priority_distribution,
     scatter_chart,
     selected_lead_id_from_event,
 )
@@ -389,7 +391,41 @@ def _analyze_chart_lead() -> None:
 def render_command_charts(frame) -> None:
     st.subheader("Priority distribution")
     st.caption("Live Module 3 categories on the current CRM. Counts are not hard-coded.")
-    st.altair_chart(priority_bar_chart(frame), use_container_width=True)
+    dist = priority_distribution(frame)
+    total = int(dist["leads"].sum()) or 1
+    pie = dist.copy()
+    pie["label"] = [
+        f"{row.priority_category}  {int(row.leads)}  ({int(row.leads) / total:.0%})"
+        for row in pie.itertuples(index=False)
+    ]
+    st.vega_lite_chart(
+        pie,
+        {
+            "mark": {"type": "arc", "innerRadius": 0, "stroke": "#0E1117", "strokeWidth": 1},
+            "encoding": {
+                "theta": {"field": "leads", "type": "quantitative", "stack": True},
+                "color": {
+                    "field": "label",
+                    "type": "nominal",
+                    "scale": {
+                        "domain": list(pie["label"]),
+                        "range": [PRIORITY_COLORS[name] for name in PRIORITY_ORDER],
+                    },
+                    "legend": {
+                        "title": "Priority",
+                        "labelColor": "#E6EDF3",
+                        "titleColor": "#8B949E",
+                    },
+                },
+                "tooltip": [
+                    {"field": "priority_category", "type": "nominal", "title": "Priority"},
+                    {"field": "leads", "type": "quantitative", "title": "Leads"},
+                ],
+            },
+            "height": 260,
+        },
+        use_container_width=True,
+    )
     st.subheader("Conversion probability distribution")
     st.caption("Existing Random Forest scores, binned. The model is not retrained.")
     st.altair_chart(conversion_bar_chart(frame), use_container_width=True)
