@@ -29,7 +29,7 @@ EXPLAIN_INSTRUCTIONS = """INTERPRETATION TASK: explain why this lead is ranked w
 
 Return JSON:
 {
-  "summary": "2-4 sentences. Include the numeric priority score and conversion probability from MODEL OUTPUTS.",
+  "summary": "2-3 natural salesperson sentences. Convert conversion_probability to a one-decimal percentage (example: 0.7949 → 79.5%). Do not print Python True/False or long raw decimals. Mention a positive CRM/model signal and one limitation when it is in the facts. Do not invent names, needs, budget stories, or conversations.",
   "key_factors": ["short phrases grounded in FACTS or MODEL OUTPUTS"],
   "caveats": ["include that patterns are synthetic/demo unless a stronger limitation is in the facts"]
 }
@@ -46,7 +46,7 @@ Return JSON:
 {{
   "recommended_action": "<one allowed label>",
   "urgency": "high" | "medium" | "low",
-  "rationale": "2-3 sentences citing only supplied FACTS and MODEL OUTPUTS",
+  "rationale": "2-3 natural salesperson sentences explaining why this action fits. Convert conversion_probability to a one-decimal percentage. Do not print Python True/False, long raw decimals, or the phrase 'using only those supplied facts'. Cite only supplied FACTS and MODEL OUTPUTS.",
   "confidence": "high" | "medium" | "low"
 }}
 

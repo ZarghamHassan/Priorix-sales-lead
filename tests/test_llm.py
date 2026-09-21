@@ -151,8 +151,94 @@ class HighRankedLeadTests(unittest.TestCase):
         client = MockLLM()
         explanation = explain_lead(lead, client=client)
         action = recommend_action(lead, client=client)
-        self.assertIn(str(ranked[0].priority_score), explanation.summary)
+        pct = f"{round(float(ranked[0].conversion_probability) * 100, 1)}%"
+        self.assertIn(pct, explanation.summary)
         self.assertIn(action.recommended_action, ALLOWED_ACTIONS)
+
+
+def _sentence_count(text: str) -> int:
+    return len([part for part in text.replace("?", ".").replace("!", ".").split(".") if part.strip()])
+
+
+class HumanReadableExplanationTests(unittest.TestCase):
+    """explain_lead / recommend rationale must be salesperson copy, not raw dumps."""
+
+    client = MockLLM()
+    banned = (
+        "using only those supplied facts",
+        "Demo requested=",
+        "decision maker identified=",
+        "competitor",
+        "pain point",
+        "promised",
+        "CEO",
+        "pricing discussion",
+    )
+
+    def _assert_readable(self, text: str, *, probability: float, demo: bool, dm: bool) -> None:
+        self.assertTrue(text)
+        self.assertNotRegex(text, r"\bTrue\b")
+        self.assertNotRegex(text, r"\bFalse\b")
+        self.assertNotIn(f"{probability}", text)
+        self.assertRegex(text, r"\d+\.\d%")
+        pct = f"{round(probability * 100, 1)}%"
+        self.assertIn(pct, text)
+        self.assertGreaterEqual(_sentence_count(text), 2)
+        self.assertLessEqual(_sentence_count(text), 3)
+        lowered = text.lower()
+        for phrase in self.banned:
+            self.assertNotIn(phrase.lower(), lowered)
+        if demo:
+            self.assertIn("demo", lowered)
+        else:
+            self.assertNotIn("requested a demo", lowered)
+        if not dm:
+            self.assertIn("decision-maker", lowered)
+            self.assertIn("not yet been identified", lowered)
+        else:
+            self.assertNotIn("not yet been identified", lowered)
+
+    def test_explain_lead_ld0013_is_sales_language(self) -> None:
+        lead = get_lead_by_id("LD-0013")
+        self.assertIsNotNone(lead)
+        from src.llm.brief import build_brief
+
+        brief = build_brief(lead)
+        probability = float(brief["model_outputs"]["conversion_probability"])
+        result = explain_lead(lead, client=self.client)
+        self._assert_readable(
+            result.summary,
+            probability=probability,
+            demo=bool(lead.demo_requested),
+            dm=bool(lead.decision_maker_identified),
+        )
+        self.assertNotIn("Schedule Demo", result.summary)
+        self.assertNotIn(lead.company_name + " Industries Extra", result.summary)
+
+    def test_explain_lead_does_not_invent_facts(self) -> None:
+        lead = sample_lead(demo_requested=False, decision_maker_identified=True)
+        result = explain_lead(lead, client=self.client)
+        lowered = result.summary.lower()
+        self.assertNotIn("requested a demo", lowered)
+        self.assertNotIn("not yet been identified", lowered)
+        self.assertNotIn("acme", lowered)
+        self.assertNotIn("budget approved", lowered)
+
+    def test_recommend_rationale_matches_same_readability_rules(self) -> None:
+        lead = get_lead_by_id("LD-0013")
+        from src.llm.brief import build_brief
+
+        brief = build_brief(lead)
+        probability = float(brief["model_outputs"]["conversion_probability"])
+        rec = recommend_action(lead, client=self.client)
+        self._assert_readable(
+            rec.rationale,
+            probability=probability,
+            demo=bool(lead.demo_requested),
+            dm=bool(lead.decision_maker_identified),
+        )
+        self.assertEqual(rec.recommended_action, "Schedule Demo")
+        self.assertIn("scheduling a demo", rec.rationale.lower())
 
 
 if __name__ == "__main__":
