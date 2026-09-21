@@ -20,10 +20,12 @@ from dashboard.charts import (
 )
 from dashboard.crm_page import page_crm
 from dashboard.data import (
+    agent_analyze_handoff,
     clear_data_cache,
     filter_leads,
     kpis,
     lead_detail,
+    prioritization_lead_snapshot,
     scored_table,
     top_priorities,
 )
@@ -68,6 +70,7 @@ def _init_state() -> None:
     defaults = {
         "nav": "Command Center",
         "selected_lead_id": "LD-0027",
+        "prio_selected_lead_id": None,
         "agent_task_input": PRESETS["Analyze LD-0027"],
         "crm_mode": "browse",
         "agent_thread_id": None,
@@ -386,6 +389,33 @@ def _analyze_chart_lead() -> None:
     st.session_state["nav"] = "AI Sales Agent"
 
 
+def _handoff_prio_to_agent() -> None:
+    lead_id = st.session_state.get("prio_selected_lead_id")
+    if not lead_id:
+        return
+    payload = agent_analyze_handoff(lead_id)
+    st.session_state["selected_lead_id"] = payload["selected_lead_id"]
+    st.session_state["agent_task_input"] = payload["agent_task_input"]
+    st.session_state["nav"] = payload["nav"]
+
+
+def _dataframe_selected_lead_id(event: Any, frame: pd.DataFrame) -> str | None:
+    selection = getattr(event, "selection", None)
+    if selection is None and isinstance(event, dict):
+        selection = event.get("selection")
+    if selection is None:
+        return None
+    rows = getattr(selection, "rows", None)
+    if rows is None and isinstance(selection, dict):
+        rows = selection.get("rows")
+    if not rows:
+        return None
+    idx = int(rows[0])
+    if idx < 0 or idx >= len(frame):
+        return None
+    return str(frame.iloc[idx]["lead_id"])
+
+
 def render_command_charts(frame) -> None:
     st.subheader("Priority distribution")
     st.caption("Live Module 3 categories on the current CRM. Counts are not hard-coded.")
@@ -512,14 +542,51 @@ def page_prioritization() -> None:
             "priority_category",
             "demo_requested",
         ]
-    ]
-    st.dataframe(display, hide_index=True, use_container_width=True)
-    if not filtered.empty:
-        pick = st.selectbox("Open lead", filtered["lead_id"].tolist())
-        if st.button("Open in Lead Analysis"):
-            st.session_state["selected_lead_id"] = pick
-            st.session_state["nav"] = "Lead Analysis"
-            st.rerun()
+    ].reset_index(drop=True)
+    event = st.dataframe(
+        display,
+        hide_index=True,
+        use_container_width=True,
+        on_select="rerun",
+        selection_mode="single-row",
+        key="prio_lead_table",
+    )
+    picked = _dataframe_selected_lead_id(event, display)
+    if picked:
+        st.session_state["prio_selected_lead_id"] = picked
+    selected_id = st.session_state.get("prio_selected_lead_id")
+    visible = set(display["lead_id"].tolist()) if not display.empty else set()
+    if not selected_id or selected_id not in visible:
+        st.caption("Select a lead in the table to inspect it.")
+        return
+    try:
+        snap = prioritization_lead_snapshot(selected_id)
+    except Exception as exc:
+        st.error(_friendly_error(exc))
+        return
+    st.markdown('<div class="section-head">Lead Details</div>', unsafe_allow_html=True)
+    st.write(
+        {
+            "Lead ID": snap["lead_id"],
+            "Company name": snap["company_name"],
+            "Industry": snap["industry"],
+            "Location": snap["location"],
+            "Budget level": snap["budget_level"],
+        }
+    )
+    st.markdown('<div class="section-head">AI Prioritization</div>', unsafe_allow_html=True)
+    st.write(
+        {
+            "Priority Score": round(float(snap["priority_score"]), 2),
+            "Priority Category": snap["priority_category"],
+            "Conversion Probability": f"{float(snap['conversion_probability']) * 100:.1f}%",
+            "Engagement Score": round(float(snap["engagement_score"]), 2),
+            "Recency Score": round(float(snap["recency_score"]), 2),
+        }
+    )
+    st.markdown('<div class="section-head">Recommended Action</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="action-hero">{snap["recommended_action"]}</div>', unsafe_allow_html=True)
+    st.button("Analyze with Agent", type="primary", on_click=_handoff_prio_to_agent)
 
 
 def page_analysis() -> None:

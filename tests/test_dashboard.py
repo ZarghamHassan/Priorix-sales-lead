@@ -6,7 +6,15 @@ import unittest
 from pathlib import Path
 
 from agent.runtime import build_graph, new_thread_id, resume_agent_task, start_agent_task
-from dashboard.data import kpis, lead_detail, scored_table, top_priorities
+from dashboard.data import (
+    agent_analyze_handoff,
+    filter_leads,
+    kpis,
+    lead_detail,
+    prioritization_lead_snapshot,
+    scored_table,
+    top_priorities,
+)
 from database.database import count_leads, get_lead_insights
 from src.bootstrap import ensure_crm
 
@@ -191,6 +199,68 @@ class AgentPresentationTests(unittest.TestCase):
         view = build_agent_decision(report)
         self.assertEqual(view["company_name"], "Meridian Apex Systems")
         self.assertGreaterEqual(view["priority_score"], 0)
+
+
+class LeadPrioritizationPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        ensure_crm()
+
+    def test_selected_lead_uses_existing_scores_and_recommendation(self) -> None:
+        from database.database import get_lead_by_id
+        from src.config import ALLOWED_ACTIONS
+        from src.llm.service import recommend_action
+        from models.predictor import predict_conversion
+
+        lead_id = "LD-0013"
+        snap = prioritization_lead_snapshot(lead_id)
+        table_row = scored_table().loc[scored_table()["lead_id"] == lead_id].iloc[0]
+        detail = lead_detail(lead_id)
+        pred = predict_conversion(get_lead_by_id(lead_id))
+        rec = recommend_action(get_lead_by_id(lead_id))
+        self.assertEqual(snap["lead_id"], lead_id)
+        self.assertEqual(snap["company_name"], table_row["company_name"])
+        self.assertEqual(snap["industry"], table_row["industry"])
+        self.assertEqual(snap["location"], table_row["location"])
+        self.assertEqual(snap["budget_level"], table_row["budget_level"])
+        self.assertEqual(snap["priority_score"], float(table_row["priority_score"]))
+        self.assertEqual(snap["priority_category"], table_row["priority_category"])
+        self.assertEqual(snap["conversion_probability"], float(pred["probability"]))
+        self.assertEqual(snap["conversion_probability"], float(detail["prediction"]["probability"]))
+        self.assertEqual(snap["engagement_score"], float(table_row["engagement_score"]))
+        self.assertEqual(snap["recency_score"], float(table_row["recency_score"]))
+        self.assertEqual(snap["recommended_action"], rec.recommended_action)
+        self.assertIn(snap["recommended_action"], ALLOWED_ACTIONS)
+
+    def test_analyze_with_agent_handoff_reuses_existing_agent_task(self) -> None:
+        payload = agent_analyze_handoff("LD-0027")
+        self.assertEqual(payload["nav"], "AI Sales Agent")
+        self.assertEqual(payload["selected_lead_id"], "LD-0027")
+        self.assertEqual(
+            payload["agent_task_input"],
+            "Analyze lead LD-0027 and tell me what the salesperson should do next.",
+        )
+        ui = Path("dashboard/ui.py").read_text(encoding="utf-8")
+        page = ui.split("def page_prioritization()")[1].split("def page_analysis()")[0]
+        self.assertIn("Analyze with Agent", page)
+        self.assertIn("on_click=_handoff_prio_to_agent", page)
+        self.assertIn("prio_lead_table", page)
+        self.assertNotIn("start_agent_task", page)
+        self.assertNotIn("Open in Lead Analysis", page)
+        self.assertIn("Lead Details", page)
+        self.assertIn("AI Prioritization", page)
+        self.assertIn("Recommended Action", page)
+
+    def test_handoff_rejects_unknown_lead(self) -> None:
+        with self.assertRaises(KeyError):
+            agent_analyze_handoff("LD-9999")
+        with self.assertRaises(KeyError):
+            prioritization_lead_snapshot("LD-9999")
+
+    def test_prioritization_table_order_unchanged(self) -> None:
+        rows = filter_leads()
+        scores = rows["priority_score"].tolist()
+        self.assertEqual(scores, sorted(scores, reverse=True))
 
 
 if __name__ == "__main__":

@@ -19,6 +19,7 @@ from models.predictor import predict_conversion
 from src.config import DEFAULT_DAILY_CAPACITY, MODEL_ARTIFACTS_DIR
 from src.llm.brief import crm_facts
 from src.llm.client import LLMSettings
+from src.llm.service import recommend_action
 from src.priority_engine import calculate_priorities, email_open_rate, rank_leads
 from src.bootstrap import ensure_crm
 
@@ -165,6 +166,42 @@ def filter_leads(
     return table.loc[mask].sort_values("priority_score", ascending=False)
 
 
+def prioritization_lead_snapshot(lead_id: str) -> dict[str, Any]:
+    """Inspect one filtered lead using existing Module 2/3 scores and recommend_action."""
+    detail = lead_detail(lead_id)
+    lead = get_lead_by_id(lead_id)
+    rec = recommend_action(lead)
+    row = detail["row"]
+    facts = detail["facts"]
+    prediction = detail["prediction"]
+    return {
+        "lead_id": facts["lead_id"],
+        "company_name": facts["company_name"],
+        "industry": facts["industry"],
+        "location": facts["location"],
+        "budget_level": facts["budget_level"],
+        "priority_score": float(row["priority_score"]),
+        "priority_category": str(row["priority_category"]),
+        "conversion_probability": float(prediction["probability"]),
+        "engagement_score": float(row["engagement_score"]),
+        "recency_score": float(row["recency_score"]),
+        "recommended_action": rec.recommended_action,
+    }
+
+
+def agent_analyze_handoff(lead_id: str) -> dict[str, str]:
+    """Map a selected lead onto the existing Agent task box. Does not run the graph."""
+    if get_lead_by_id(lead_id) is None:
+        raise KeyError(f"Unknown lead_id {lead_id}")
+    return {
+        "selected_lead_id": lead_id,
+        "agent_task_input": (
+            f"Analyze lead {lead_id} and tell me what the salesperson should do next."
+        ),
+        "nav": "AI Sales Agent",
+    }
+
+
 # Keep rank_leads import used as a sanity re-export for tests.
 __all__ = [
     "scored_table",
@@ -172,6 +209,8 @@ __all__ = [
     "top_priorities",
     "lead_detail",
     "filter_leads",
+    "prioritization_lead_snapshot",
+    "agent_analyze_handoff",
     "clear_data_cache",
     "rank_leads",
 ]
