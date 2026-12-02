@@ -1,4 +1,4 @@
-# AI Sales-Lead Prioritization and Action Recommender
+# Priorix:- AI Sales-Lead Prioritization and Action Recommender
 
 MBA group-project prototype. A sales team should spend time on the leads most likely to convert, with a clear next action and a draft message — not a spreadsheet of hunches.
 
